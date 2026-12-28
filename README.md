@@ -57,18 +57,28 @@ Do these steps once, with access to the AWS account, the server and the DNS of `
 2. **Email.** In SES (Mumbai, `ap-south-1`), create an identity for the domain `hasireusiru.life` and add the DKIM records it shows to the DNS. Add a TXT record named `_dmarc` with the value `v=DMARC1; p=none;`. If the account can already email anyone for vanaprastha.life, it needs no new approval. If not, use Request production access.
 3. **Sending key.** In IAM, create a user without console access, for example `hasire-usiru-email`. Give it `deploy/ses-policy.json` as an inline policy, which only allows sending from `hello@hasireusiru.life`, and create an access key. Keep the key out of emails, chats and this repository.
 4. **Domain.** Point two A records at the static IP address of the server: `hasireusiru.life` and `www.hasireusiru.life`. Remove the parking records.
-5. **Server.** Open the Lightsail browser terminal and run:
+5. **Server.** The repository is private, so the server reads it with its own read-only key. Open the Lightsail browser terminal and make the key:
 
 ```
-sudo git clone https://github.com/manojpatel0697/hasire-usiru.git /srv/hasire-usiru/repo
+sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin hasire-usiru-build
+sudo install -d -m 700 -o hasire-usiru-build -g hasire-usiru-build /srv/hasire-usiru/build-home/.ssh
+sudo runuser -u hasire-usiru-build -- ssh-keygen -t ed25519 -N "" -C hasire-usiru-lightsail -f /srv/hasire-usiru/build-home/.ssh/deploy_key
+ssh-keyscan -t ed25519 github.com | sudo runuser -u hasire-usiru-build -- tee /srv/hasire-usiru/build-home/.ssh/known_hosts
+sudo ssh-keygen -lf /srv/hasire-usiru/build-home/.ssh/known_hosts
+sudo cat /srv/hasire-usiru/build-home/.ssh/deploy_key.pub
+```
+
+The fingerprint must be `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`, as GitHub publishes it. On GitHub, under this repository's Settings > Deploy keys, add the last line it printed, without write access. Then:
+
+```
+KEY="ssh -i /srv/hasire-usiru/build-home/.ssh/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=/srv/hasire-usiru/build-home/.ssh/known_hosts"
+sudo git clone -c core.sshCommand="$KEY" git@github.com:vanaprasthalife-droid/hasire-usiru.git /srv/hasire-usiru/repo
 sudo bash /srv/hasire-usiru/repo/deploy/setup.sh
 sudo nano /etc/hasire-usiru.env
 sudo hasire-usiru update
 ```
 
 6. **Check.** Open https://hasireusiru.life and https://vanaprastha.life. Send one real registration and one enquiry, and see that both arrive, with the acknowledgement.
-
-The clone command works while the repository is public. A private one needs a read-only deploy key, as in the Vanaprastha README.
 
 `setup.sh` makes Caddy start from `/etc/caddy/all.caddyfile`, which reads the Vanaprastha file and then every file in `/etc/caddy/sites`. This matters because `sudo vanaprastha update` rewrites its own Caddy file each time and would erase anything added there.
 
