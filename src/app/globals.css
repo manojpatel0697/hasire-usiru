@@ -34,7 +34,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-paper font-sans text-base leading-relaxed text-body antialiased;
+    @apply bg-paper font-sans text-base leading-relaxed text-body antialiased lg:text-[1.0625rem];
   }
   h1,
   h2,
@@ -92,6 +92,17 @@
   .card {
     @apply rounded-card border border-hair bg-paper p-6 sm:p-7;
   }
+  /* The site's own shape: two soft corners and two wide ones, like a leaf in the logo. */
+  .leaf {
+    --wide: clamp(3.5rem, 9vw, 8rem);
+    border-radius: 1.25rem var(--wide);
+  }
+  .leaf-flip {
+    border-radius: var(--wide) 1.25rem;
+  }
+  .tile {
+    @apply rounded-card rounded-tr-[3.5rem] border border-hair bg-paper p-6 pr-10 sm:p-8 sm:pr-12;
+  }
   .field {
     @apply w-full rounded-lg border border-line bg-paper px-4 py-3 text-base text-ink aria-invalid:border-2 aria-invalid:border-danger;
   }
@@ -128,6 +139,19 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+  /* Pictures settle into place as they scroll into view. */
+  @supports (animation-timeline: view()) {
+    .leaf {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    translate: 0 3rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

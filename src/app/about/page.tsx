@@ -44,8 +44,8 @@ export default function About() {
         </div>
       </Section>
 
-      <Section tone="forest" className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
+      <Section tone="forest" className="grid gap-12 lg:grid-cols-2 lg:gap-0">
+        <div className="lg:pr-16">
           <h2 className="h2 text-paper">Our vision</h2>
           <p className="lead mt-5">
             To nurture a generation of environmentally responsible citizens who understand the value of food, natural
@@ -53,7 +53,7 @@ export default function About() {
             future.
           </p>
         </div>
-        <div>
+        <div className="border-on-forest/30 max-lg:border-t max-lg:pt-12 lg:border-l lg:pl-16">
           <h2 className="h2 text-paper">Our mission</h2>
           <p className="lead mt-5">
             To transform schools into living laboratories of sustainability, where children learn through participation,
@@ -74,7 +74,7 @@ export default function About() {
             alt="Concept picture of a farmer, a teacher and three children in Green Gang T-shirts planting seedlings"
             placeholder="blur"
             sizes="(min-width: 1024px) 36vw, 100vw"
-            className="mt-8 rounded-card"
+            className="leaf mt-8"
           />
         </div>
         <ul className="divide-y divide-hair border-y border-hair">
@@ -86,9 +86,9 @@ export default function About() {
         </ul>
       </Section>
 
-      <Section tone="mist" className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <Section tone="mist" className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <div>
-          <p lang="kn" className="font-kannada text-5xl leading-tight text-forest lg:text-6xl">
+          <p lang="kn" className="font-kannada text-5xl leading-tight text-forest sm:text-7xl xl:text-[5.5rem]">
             ಹಸಿರೇ ಉಸಿರು
           </p>
           <p className="mt-4 text-lg">
@@ -110,9 +110,9 @@ export default function About() {
 
       <Section>
         <h2 className="h2 max-w-2xl">What guides our decisions</h2>
-        <dl className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+        <dl className="mt-12 grid gap-5 md:grid-cols-2">
           {beliefs.map((b) => (
-            <div key={b.title}>
+            <div key={b.title} className="tile">
               <dt className="h3 font-display text-ink">{b.title}</dt>
               <dd className="mt-2">{b.text}</dd>
             </div>

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import corridor from "@/assets/hydroponic.webp";
 import growbox from "@/assets/growbox.webp";
 import weighing from "@/assets/weighing.webp";
 import { Cta } from "@/components/ui/cta";
+import { Steps } from "@/components/ui/steps";
 import { Section } from "@/components/ui/section";
 import { audit, invite, roles, safety, steps, streams } from "@/content/pilot";
 import { pageMeta } from "@/lib/page-meta";
@@ -35,14 +37,21 @@ export default function Pilot() {
             alt="Concept picture of a Hasire Usiru GrowBox: a long green shipping container with vegetables growing inside and solar panels on top, beside a school compound wall"
             placeholder="blur"
             sizes="(min-width: 1024px) 46vw, 100vw"
-            className="rounded-card"
+            className="leaf"
           />
         </div>
       </section>
 
-      <Section>
-        <h2 className="h2 max-w-3xl">The whole school becomes a living laboratory</h2>
-        <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-16">
+      <Section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+        <Image
+          src={corridor}
+          alt="Concept picture of troughs of lettuce and herbs along a sunny school corridor"
+          placeholder="blur"
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          className="leaf leaf-flip aspect-3/2 w-full object-cover lg:order-2 lg:aspect-square"
+        />
+        <div className="space-y-5">
+          <h2 className="h2">The whole school becomes a living laboratory</h2>
           <p>
             The plan uses places a school already has. Solar-powered GrowBoxes stand along compound walls and playground
             boundaries. Each is a portable shipping container, 40 feet long and 10 feet wide, with vegetables growing
@@ -57,22 +66,14 @@ export default function Pilot() {
         </div>
       </Section>
 
-      <Section id="method" tone="mist">
-        <h2 className="h2">Seven steps for a greener school</h2>
-        <p className="lead mt-4 max-w-2xl">
-          Any school can adapt the same method once its leadership approves. The school stays in control throughout.
-        </p>
-        <ol className="mt-12 divide-y divide-line/50 border-y border-line/50">
-          {steps.map((p, i) => (
-            <li key={p.title} className="grid gap-2 py-6 lg:grid-cols-[4rem_1fr_1.6fr] lg:items-baseline lg:gap-8">
-              <span aria-hidden className="font-display text-4xl text-leaf">
-                {i + 1}
-              </span>
-              <h3 className="h3">{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ol>
+      <Section id="method" tone="mist" className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div className="self-start lg:sticky lg:top-32">
+          <h2 className="h2">Seven steps for a greener school</h2>
+          <p className="lead mt-5">
+            Any school can adapt the same method once its leadership approves. The school stays in control throughout.
+          </p>
+        </div>
+        <Steps items={steps} />
       </Section>
 
       <Section id="audit">
@@ -83,9 +84,9 @@ export default function Pilot() {
             from lessons. We are asking for permission to measure, not to install a biogas plant.
           </p>
         </div>
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {audit.map((a) => (
-            <li key={a.title} className="border-t-2 border-leaf pt-4">
+            <li key={a.title} className="tile">
               <h3 className="h3">{a.title}</h3>
               <p className="mt-2">{a.text}</p>
             </li>
@@ -99,9 +100,9 @@ export default function Pilot() {
           Waste is not waste until we mix it. The best leftovers are the ones that never happen, so we start by
           encouraging children not to waste food they can eat.
         </p>
-        <dl className="mt-12 grid gap-10 md:grid-cols-3">
+        <dl className="mt-12 grid gap-5 md:grid-cols-3">
           {streams.map((w) => (
-            <div key={w.title}>
+            <div key={w.title} className="tile border-on-forest/30 bg-transparent">
               <dt className="h3 font-display text-lime">{w.title}</dt>
               <dd className="mt-2">{w.text}</dd>
             </div>
@@ -143,7 +144,10 @@ export default function Pilot() {
             <tbody className="block md:table-row-group">
               {roles.map(([who, does, not]) => (
                 <tr key={who} className="block border-b border-hair py-4 md:table-row md:py-0">
-                  <th scope="row" className="block font-display text-xl text-ink md:table-cell md:py-5 md:pr-6">
+                  <th
+                    scope="row"
+                    className="block font-display text-xl whitespace-nowrap text-ink md:table-cell md:py-5 md:pr-6"
+                  >
                     {who}
                   </th>
                   <td className="block md:table-cell md:py-5 md:pr-6">{does}</td>
@@ -164,7 +168,7 @@ export default function Pilot() {
           alt="Concept picture of a caretaker in gloves holding a bucket of food scraps beside a teacher with a clipboard, both in Green Gang T-shirts"
           placeholder="blur"
           sizes="(min-width: 1024px) 42vw, 100vw"
-          className="rounded-card"
+          className="leaf"
         />
         <div>
           <h2 className="h2">Safety comes before ambition</h2>
@@ -190,9 +194,9 @@ export default function Pilot() {
           coordinator. Together we can look at the results, then decide what a practical plan looks like for your
           campus. No fee is proposed for the first school.
         </p>
-        <div className="mt-12 grid gap-10 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {invite.map((v) => (
-            <div key={v.title} className="border-t-2 border-forest pt-5">
+            <div key={v.title} className="tile">
               <h3 className="h3">{v.title}</h3>
               <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-leaf">
                 {v.items.map((t) => (

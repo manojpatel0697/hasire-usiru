@@ -29,7 +29,7 @@ export function Footer({ analytics }: { analytics: boolean }) {
             <Image src={logo} alt="" sizes="64px" className="size-16" />
             <span className="font-display text-xl tracking-[0.12em] text-paper uppercase">Hasire Usiru</span>
           </Link>
-          <p lang="kn" className="mt-5 font-kannada text-lg text-paper">
+          <p lang="kn" className="mt-6 font-kannada text-3xl text-paper lg:text-4xl">
             {site.kannada}
           </p>
           <p className="mt-2 max-w-xs">Green is our breath. Green is our life. An initiative by Curly Gurly.</p>

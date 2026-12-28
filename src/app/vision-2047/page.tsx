@@ -5,6 +5,7 @@ import vision from "@/assets/vision.webp";
 import { Cta } from "@/components/ui/cta";
 import { Hero } from "@/components/ui/hero";
 import { Section } from "@/components/ui/section";
+import { Sprout } from "@/components/ui/sprout";
 import { care, road } from "@/content/vision";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -49,12 +50,15 @@ export default function Vision() {
 
       <Section tone="forest">
         <h2 className="h2 text-paper">The road to 2047</h2>
-        <ol className="mt-12 divide-y divide-on-forest/30 border-y border-on-forest/30">
-          {road.map((r) => (
-            <li key={r.when} className="grid gap-2 py-8 lg:grid-cols-[14rem_1fr_1.4fr] lg:items-baseline lg:gap-10">
+        <ol className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0">
+          {road.map((r, i) => (
+            <li key={r.when} className="lg:pr-8">
+              <div className="mb-6 flex h-32 items-end border-b-2 border-lime/60 sm:h-64 lg:-mr-8 [&>svg]:shrink-0 [&>svg]:origin-bottom-left max-sm:[&>svg]:scale-50">
+                <Sprout pairs={i + 1} />
+              </div>
               <span className="font-display text-5xl text-lime">{r.when}</span>
-              <h3 className="h3 text-paper">{r.title}</h3>
-              <p>{r.text}</p>
+              <h3 className="h3 mt-3 text-paper">{r.title}</h3>
+              <p className="mt-2">{r.text}</p>
             </li>
           ))}
         </ol>
@@ -93,7 +97,7 @@ export default function Vision() {
           alt="Concept picture of a shaded school courtyard with trees, shrubs and a path"
           placeholder="blur"
           sizes="(min-width: 1024px) 46vw, 100vw"
-          className="rounded-card"
+          className="leaf aspect-3/2 w-full object-cover lg:aspect-square"
         />
       </Section>
 
@@ -102,9 +106,9 @@ export default function Vision() {
         <p className="lead mt-4 max-w-2xl">
           We count trees that are alive a year later, not trees photographed on planting day.
         </p>
-        <dl className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {care.map((c) => (
-            <div key={c.when} className="border-t-2 border-leaf pt-4">
+            <div key={c.when} className="tile">
               <dt className="h3 font-display text-ink">{c.when}</dt>
               <dd className="mt-2">{c.text}</dd>
             </div>

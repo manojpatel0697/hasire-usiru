@@ -27,7 +27,7 @@ export default function GreenSchool() {
               <li key={f.id} className="last:col-span-2 lg:last:col-span-1">
                 <a
                   href={`#${f.id}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-card border border-hair bg-paper p-2"
+                  className="group flex h-full flex-col overflow-hidden rounded-card rounded-tr-[3.5rem] border border-hair bg-paper p-2 transition-colors hover:border-leaf"
                 >
                   <Image
                     src={f.image}
@@ -35,7 +35,7 @@ export default function GreenSchool() {
                     placeholder="blur"
                     loading={i < 3 ? "eager" : "lazy"}
                     sizes="(min-width: 1024px) 30vw, 50vw"
-                    className="aspect-3/2 w-full rounded-xl object-cover lg:aspect-[2.4]"
+                    className="aspect-3/2 w-full rounded-xl rounded-tr-[3rem] object-cover lg:aspect-2/1"
                   />
                   <span className="px-2 py-3 font-display text-base leading-snug text-ink underline-offset-4 group-hover:underline sm:px-3 sm:text-xl">
                     {f.title}
@@ -60,24 +60,24 @@ export default function GreenSchool() {
               alt={f.alt}
               placeholder="blur"
               sizes="(min-width: 1024px) 46vw, 100vw"
-              className={`aspect-3/2 w-full rounded-card object-cover ${i % 2 ? "lg:order-2" : ""}`}
+              className={`leaf aspect-3/2 w-full object-cover lg:aspect-5/4 ${i % 2 ? "leaf-flip lg:order-2" : ""}`}
             />
             <div>
               <h2 id={`${f.id}-title`} className="h2">
                 {f.title}
               </h2>
               <p className="mt-4 text-lg">{f.intro}</p>
-              <dl className="mt-6 space-y-4 border-l-4 border-lime pl-5">
+              <dl className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 <div>
-                  <dt className="font-semibold text-ink">What students do</dt>
+                  <dt className="mb-1 font-semibold text-ink">What students do</dt>
                   <dd>{f.students}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-ink">What adults handle</dt>
+                  <dt className="mb-1 font-semibold text-ink">What adults handle</dt>
                   <dd>{f.adults}</dd>
                 </div>
-                <div>
-                  <dt className="font-semibold text-ink">What we measure</dt>
+                <div className="rounded-card bg-mist px-5 py-4 sm:col-span-2">
+                  <dt className="mb-1 font-semibold text-ink">What we measure</dt>
                   <dd>{f.measure}</dd>
                 </div>
               </dl>
@@ -94,10 +94,10 @@ export default function GreenSchool() {
         <Films />
       </Section>
 
-      <Section>
-        <div className="max-w-3xl">
-          <h2 className="h2">Not every school needs all nine</h2>
-          <p className="mt-5">
+      <Section className="grid gap-6 lg:grid-cols-2 lg:gap-20">
+        <h2 className="h2">Not every school needs all nine</h2>
+        <div>
+          <p className="lead">
             A small school with one courtyard can begin with two bins, a leaf-compost bay and a few pots. A larger one
             might have the roof for solar and the kitchen for biogas. Start with what the site allows, get it working,
             then add the next part.

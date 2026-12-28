@@ -48,11 +48,11 @@ export default function GreenGang() {
           Every school group would run in small teams, so nobody has to do everything. Swap each term and learn the
           whole loop.
         </p>
-        <dl className="mt-10 divide-y divide-hair border-y border-hair">
+        <dl className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {teams.map((t) => (
-            <div key={t.title} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr]">
+            <div key={t.title} className="tile lg:col-span-2 lg:nth-[n+4]:col-span-3">
               <dt className="h3 font-display text-ink">{t.title}</dt>
-              <dd>{t.text}</dd>
+              <dd className="mt-2">{t.text}</dd>
             </div>
           ))}
         </dl>
@@ -84,13 +84,13 @@ export default function GreenGang() {
         <p className="lead mt-4 max-w-2xl">
           No school approval needed. Pick one, keep it for a month, then add another.
         </p>
-        <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {habits.map((h) => (
-            <li key={h.area}>
+            <li key={h.area} className="tile">
               <h3 className="h3 text-leaf">{h.area}</h3>
               <ul className="mt-4 space-y-3">
                 {h.list.map((t) => (
-                  <li key={t} className="border-t border-line/50 pt-3">
+                  <li key={t} className="border-t border-hair pt-3">
                     {t}
                   </li>
                 ))}

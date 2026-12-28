@@ -3,6 +3,7 @@ import impact from "@/assets/impact.webp";
 import { Cta } from "@/components/ui/cta";
 import { Hero } from "@/components/ui/hero";
 import { Section } from "@/components/ui/section";
+import { Steps } from "@/components/ui/steps";
 import { measures, rules } from "@/content/impact";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -11,6 +12,13 @@ export const metadata = pageMeta(
   "Impact: measure what matters",
   "Eight things a Green School records, from food waste and water to trees still alive after a year, with how, how often and by whom.",
 );
+
+const trial = [
+  { text: "Keep one container for food scraps, and weigh it every evening for seven days." },
+  { text: "Write each weight down, with a note about what was thrown away most." },
+  { text: "Add the seven numbers together. That total is your baseline." },
+  { text: "Pick one change, such as smaller first servings, and weigh for another week." },
+];
 
 export default function Impact() {
   return (
@@ -33,7 +41,7 @@ export default function Impact() {
         <h2 className="h2">Eight things we will record</h2>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {measures.map((m) => (
-            <li key={m.title} className="flex flex-col rounded-card bg-sky p-6">
+            <li key={m.title} className="flex flex-col rounded-card rounded-tr-[3.5rem] bg-sky p-6 pr-8">
               <h3 className="text-xl leading-snug text-ocean">{m.title}</h3>
               <dl className="mt-4 space-y-2 text-[0.95rem]">
                 <div>
@@ -88,17 +96,14 @@ export default function Impact() {
         </div>
       </Section>
 
-      <Section>
-        <div className="max-w-3xl">
+      <Section className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div>
           <h2 className="h2">Try it at home this week</h2>
-          <p className="mt-5">You can take a baseline without waiting for your school.</p>
-          <ol className="mt-6 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-leaf">
-            <li>Keep one container for food scraps, and weigh it every evening for seven days.</li>
-            <li>Write each weight down, with a note about what was thrown away most.</li>
-            <li>Add the seven numbers together. That total is your baseline.</li>
-            <li>Pick one change, such as smaller first servings, and weigh for another week.</li>
-          </ol>
-          <p className="mt-6">
+          <p className="lead mt-5">You can take a baseline without waiting for your school.</p>
+        </div>
+        <div>
+          <Steps items={trial} />
+          <p className="mt-8">
             Then tell us what you found when you{" "}
             <Link href="/join" className="link">
               join the Green Gang

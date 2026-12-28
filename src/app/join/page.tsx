@@ -23,7 +23,7 @@ export default function Join() {
               alt="Concept picture of hands of different ages planting a sapling together"
               placeholder="blur"
               sizes="(min-width: 1024px) 42vw, 100vw"
-              className="hidden max-h-[32rem] rounded-card object-cover lg:block"
+              className="hidden leaf max-h-[32rem] object-cover lg:block"
             />
             <h2 className="h3 lg:mt-8">What happens next</h2>
             <ol className="mt-4 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-leaf">

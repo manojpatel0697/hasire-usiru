@@ -8,7 +8,7 @@ export function TeamPicture({ className = "" }: { className?: string }) {
       alt="Concept picture of students, teachers, a gardener and a school helper in green T-shirts with the Green Gang logo, each holding a seedling"
       placeholder="blur"
       sizes="(min-width: 1024px) 46vw, 100vw"
-      className={`rounded-card ${className}`.trim()}
+      className={`leaf ${className}`.trim()}
     />
   );
 }

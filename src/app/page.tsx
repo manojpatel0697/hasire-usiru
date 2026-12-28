@@ -17,6 +17,7 @@ export const metadata = pageMeta(
   "A youth-led movement by Curly Gurly to help schools grow food, recover waste and save water. One school first, then Bengaluru by 2030 and India by 2035.",
 );
 
+const campus = features.find((f) => f.id === "zero-discharge")!;
 const picks = ["growboxes", "hydroponics", "water"].map((id) => features.find((f) => f.id === id)!);
 
 export default function Home() {
@@ -56,9 +57,16 @@ export default function Home() {
         </div>
       </Hero>
 
-      <Section className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <h2 className="h2">India needs another Green Revolution. This time it begins with our everyday habits.</h2>
+      <Section className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <Image
+          src={campus.image}
+          alt={campus.alt}
+          placeholder="blur"
+          sizes="(min-width: 1024px) 44vw, 100vw"
+          className="leaf aspect-3/2 w-full object-cover lg:aspect-4/5"
+        />
         <div className="space-y-5">
+          <h2 className="h2">India needs another Green Revolution. This time it begins with our everyday habits.</h2>
           <p className="lead">
             It is about how we grow, consume, conserve and recover. One child, one school, one community at a time.
             First our city, then our state, then our nation.
@@ -106,7 +114,7 @@ export default function Home() {
             <li key={f.id} className={i === 0 ? "lg:row-span-2" : ""}>
               <Link
                 href={`/green-school#${f.id}`}
-                className="group relative block h-72 overflow-hidden rounded-card lg:h-full lg:min-h-72"
+                className="group relative block h-72 overflow-hidden rounded-card rounded-tr-[4.5rem] rounded-bl-none lg:h-full lg:min-h-80"
               >
                 <Image
                   src={f.image}
@@ -114,9 +122,9 @@ export default function Home() {
                   fill
                   sizes={i === 0 ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 40vw, 100vw"}
                   placeholder="blur"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-104"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-forest px-6 py-4 font-display text-xl text-paper underline-offset-4 group-hover:underline">
+                <span className="absolute bottom-0 left-0 rounded-tr-[2rem] bg-paper py-4 pr-10 pl-6 font-display text-xl text-ink underline-offset-4 sm:text-2xl group-hover:underline">
                   {f.title}
                 </span>
               </Link>
@@ -140,9 +148,9 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <dl className="mt-12 grid gap-x-16 gap-y-8 md:grid-cols-2">
+        <dl className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {people.map((p) => (
-            <div key={p.who} className="border-t-2 border-ocean pt-5">
+            <div key={p.who} className="tile">
               <dt className="font-display text-2xl text-ocean">{p.who}</dt>
               <dd className="mt-2">{p.what}</dd>
             </div>
