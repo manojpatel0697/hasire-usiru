@@ -37,6 +37,8 @@ export default function Pilot() {
             alt="Concept picture of a Hasire Usiru GrowBox: a long green shipping container with vegetables growing inside and solar panels on top, beside a school compound wall"
             placeholder="blur"
             sizes="(min-width: 1024px) 46vw, 100vw"
+            loading="eager"
+            fetchPriority="high"
             className="leaf"
           />
         </div>

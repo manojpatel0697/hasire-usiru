@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Kannada, Playfair_Display, Poppins } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { Consent } from "@/components/layout/consent";
 import { Footer } from "@/components/layout/footer";
@@ -13,7 +14,13 @@ import "./globals.css";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-poppins" });
-const kannada = Noto_Sans_Kannada({ subsets: ["kannada"], weight: "600", variable: "--font-kn", preload: false });
+// Noto Sans Kannada cut down to the letters of the name: 2 KB in place of 41 KB on every page.
+const kannada = localFont({
+  src: "../assets/fonts/noto-sans-kannada-logo.woff2",
+  weight: "600",
+  variable: "--font-kn",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(readEnv().siteUrl),

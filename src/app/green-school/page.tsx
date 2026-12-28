@@ -33,7 +33,7 @@ export default function GreenSchool() {
                     src={f.image}
                     alt=""
                     placeholder="blur"
-                    loading={i < 3 ? "eager" : "lazy"}
+                    loading={i < 2 ? "eager" : "lazy"}
                     sizes="(min-width: 1024px) 30vw, 50vw"
                     className="aspect-3/2 w-full rounded-xl rounded-tr-[3rem] object-cover lg:aspect-2/1"
                   />

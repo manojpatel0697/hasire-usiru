@@ -9,7 +9,7 @@ import water from "@/assets/water.webp";
 import campus from "@/assets/campus.webp";
 import zero from "@/assets/zero.webp";
 
-export type Feature = {
+type Feature = {
   id: string;
   title: string;
   image: StaticImageData;

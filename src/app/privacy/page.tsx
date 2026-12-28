@@ -30,7 +30,8 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Technical:</strong> our hosting provider handles your IP address to deliver pages and stop attacks. To
-          limit repeated form posts, we keep a scrambled version of it for one hour.
+          limit repeated form posts, we keep a scrambled version of it for one hour, and a scrambled version of the
+          email address on a registration for one day.
         </li>
       </ul>
       <p>We do not ask for a date of birth, phone number, home address, identity documents or payment details.</p>

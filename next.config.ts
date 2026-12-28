@@ -1,17 +1,10 @@
 import type { NextConfig } from "next";
 
-// Vercel builds and compresses its own way. These settings are for running on a server.
-const onServer: NextConfig = process.env.VERCEL
-  ? {}
-  : {
-      output: "standalone",
-      compress: false, // Caddy compresses in front of the app
-      // The tracer misses sharp's native libraries, which silently turns off image resizing.
-      outputFileTracingIncludes: { "/**": ["node_modules/sharp/**/*", "node_modules/@img/**/*"] },
-    };
-
 const config: NextConfig = {
-  ...onServer,
+  output: "standalone",
+  compress: false, // Caddy compresses in front of the app
+  // The tracer misses sharp's native libraries, which silently turns off image resizing.
+  outputFileTracingIncludes: { "/**": ["node_modules/sharp/**/*", "node_modules/@img/**/*"] },
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   images: { formats: ["image/webp"], qualities: [75, 82], minimumCacheTTL: 2678400, maximumDiskCacheSize: 500_000_000 },

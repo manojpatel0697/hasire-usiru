@@ -6,6 +6,11 @@ import { readEnv } from "./env";
 import { log } from "./log";
 import { acknowledgementMail, enquiryMail, registrationMail } from "./mail/messages";
 import { sendMail } from "./mail/transport";
+import { allowRequest } from "./rate-limit";
+
+// Anyone can type a stranger's address, so it gets only a few emails a day. Three lets a parent register siblings.
+const ACKNOWLEDGEMENTS_PER_DAY = 3;
+const DAY = 24 * 60 * 60;
 
 type Checked = { errors: FieldErrors } | { deliver: () => Promise<void> };
 type FormHandler = (data: unknown) => Checked;
@@ -29,6 +34,10 @@ const forms = new Map<string, FormHandler>([
     defineForm(registrationSchema, async (data, team) => {
       await sendMail(registrationMail(data, team));
       // The team already has the registration, so a failed acknowledgement is not the visitor's problem.
+      if (!allowRequest(`acknowledge:${data.email.toLowerCase()}`, ACKNOWLEDGEMENTS_PER_DAY, DAY)) {
+        log("warn", "mail.acknowledge_limited");
+        return;
+      }
       await sendMail(acknowledgementMail(data, team)).catch((error: Error) =>
         log("warn", "mail.acknowledge_failed", { error: error.name }),
       );

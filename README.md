@@ -100,4 +100,5 @@ sudo hasire-usiru update
 
 - **Children use this site.** India's DPDP Act bars tracking and targeted advertising aimed at children. Analytics is off. Setting `GA_ID` turns on Google Analytics behind a consent banner; take legal advice first.
 - **Guardian consent.** For under 18s, wait for the guardian's emailed reply before any contact. A ticked box alone is weak proof of consent.
+- **Kannada text** uses `src/assets/fonts/noto-sans-kannada-logo.woff2` (Noto Sans Kannada, SIL Open Font License), which holds only the letters of ಹಸಿರೇ ಉಸಿರು. If you add other Kannada words, use `Noto_Sans_Kannada` from `next/font/google` in `src/app/layout.tsx` again.
 - **Films** have had their music removed because its licence is not known.

@@ -1,34 +1,18 @@
 import { createHash } from "node:crypto";
 import { BoundedMap } from "./bounded-map.ts";
-import { connectRedis } from "./redis.ts";
 
 const HOUR = 60 * 60;
-const counts = new BoundedMap<string, { n: number; until: number }>(5000);
-
-function countInMemory(key: string, seconds: number): number {
-  const now = Date.now();
-  const current = counts.get(key);
-  const next =
-    current && current.until > now ? { ...current, n: current.n + 1 } : { n: 1, until: now + seconds * 1000 };
-  counts.set(key, next);
-  return next.n;
-}
+const counts = new BoundedMap<string, number>(5000);
 
 /**
- * Allows `limit` requests per window. The address is hashed, so it is never stored as is.
- * Without Redis each copy of the app counts for itself, which slows spam down but does not cap it.
+ * Allows `limit` requests per window. The address is hashed, so it is never kept as is.
+ * One server runs the site, so its memory is enough; a restart starts the counts again.
  */
-export async function allowRequest(who: string, limit = 5, seconds = HOUR, redis = connectRedis()): Promise<boolean> {
-  const window = Math.floor(Date.now() / 1000 / seconds);
-  const key = `rate:${createHash("sha256").update(`${window}:${who}`).digest("hex").slice(0, 32)}`;
-  if (redis) {
-    try {
-      const n = Number(await redis("INCR", key));
-      if (n === 1) await redis("EXPIRE", key, seconds);
-      return n <= limit;
-    } catch {
-      // Redis is down: a weaker limit is better than refusing every visitor.
-    }
-  }
-  return countInMemory(key, seconds) <= limit;
+export function allowRequest(who: string, limit = 5, seconds = HOUR): boolean {
+  const key = createHash("sha256").update(who).digest("hex");
+  const n = (counts.get(key) ?? 0) + 1;
+  // Forgotten on time even if nobody else posts, as the privacy policy promises.
+  if (n === 1) setTimeout(() => counts.delete(key), seconds * 1000).unref();
+  counts.set(key, n);
+  return n <= limit;
 }

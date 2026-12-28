@@ -4,13 +4,11 @@ import { findForm } from "@/server/forms";
 import { log } from "@/server/log";
 import { once } from "@/server/once";
 import { allowRequest } from "@/server/rate-limit";
-import { clientIp, readLimited, sameOrigin } from "@/server/request";
-
-// Three SES attempts of up to 8 seconds each, plus the acknowledgement.
-export const maxDuration = 60;
+import { clientIp, readLimited, sameOrigin, visitorKey } from "@/server/request";
 
 const MAX_BYTES = 20_000;
 const FASTEST_HUMAN_MS = 2000;
+const MOST_PER_HOUR = 200; // from everyone together, so an attack from many addresses cannot run up the email bill
 
 const envelope = z.object({
   id: z.uuid(),
@@ -62,8 +60,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ for
     return done(422, "invalid", { message: "Please check the highlighted fields.", errors: checked.errors });
   }
 
-  if (!(await allowRequest(`${form}:${clientIp(request.headers)}`))) {
+  if (!allowRequest(`${form}:${visitorKey(clientIp(request.headers))}`)) {
     return done(429, "limited", { message: "Too many messages from this connection. Please try again in an hour." });
+  }
+  if (!allowRequest("everyone", MOST_PER_HOUR)) {
+    return done(429, "limited_all", { message: "We are receiving too many messages. Please try again in an hour." });
   }
 
   try {
