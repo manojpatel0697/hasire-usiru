@@ -37,7 +37,7 @@ export const features: Feature[] = [
     id: "biogas",
     title: "Biogas and energy recovery",
     image: biogas,
-    alt: "A dark green biogas dome behind a low fence with banana plants around it",
+    alt: "A dark green biogas dome behind a tall mesh fence with a padlocked gate, banana plants behind it",
     intro:
       "At first, sorted leftovers go to an authorised biogas operator. If a school has enough steady waste, a small professionally installed digester can follow, in a zone for adults only. Food scraps release biogas as they break down, and that gas can fuel a stove in the school kitchen. If there is enough gas, a suitable generator could help light common areas.",
     students: "Learn how it works from outside the fence and chart how much gas is used.",

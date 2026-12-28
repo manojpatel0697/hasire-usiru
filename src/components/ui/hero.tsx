@@ -12,7 +12,7 @@ const layouts = {
   scenery: {
     frame: "lg:absolute lg:inset-0 lg:-z-10 lg:h-auto lg:max-h-none",
     picture: "object-right",
-    fade: "via-paper/80 via-50% to-75% lg:block",
+    fade: "via-paper/90 via-64% to-90% lg:block xl:via-paper/80 xl:via-50% xl:to-75%",
   },
   people: {
     frame: "xl:absolute xl:top-0 xl:right-0 xl:-z-10 xl:aspect-video xl:h-auto xl:max-h-none xl:w-[min(64%,62rem)]",
