@@ -72,7 +72,7 @@ The fingerprint must be `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`, as
 
 ```
 KEY="ssh -i /srv/hasire-usiru/build-home/.ssh/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=/srv/hasire-usiru/build-home/.ssh/known_hosts"
-sudo git clone -c core.sshCommand="$KEY" git@github.com:vanaprasthalife-droid/hasire-usiru.git /srv/hasire-usiru/repo
+sudo git clone -c core.sshCommand="$KEY" git@github.com:vanaprasthalife-droid/hasirehusiru.git /srv/hasire-usiru/repo
 sudo bash /srv/hasire-usiru/repo/deploy/setup.sh
 sudo nano /etc/hasire-usiru.env
 sudo hasire-usiru update
