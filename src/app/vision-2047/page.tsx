@@ -20,8 +20,8 @@ export default function Vision() {
     <>
       <Hero image={vision}>
         <h1 className="h1">Start small. Measure. Replicate.</h1>
-        <p className="mt-6 font-display text-2xl text-ink sm:text-3xl">Three trees for every Indian.</p>
-        <p className="mt-6 font-display text-7xl leading-none text-leaf sm:text-8xl">50–100</p>
+        <p className="mt-6 font-display text-xl text-ink sm:text-2xl">Three trees for every Indian.</p>
+        <p className="mt-6 font-display text-6xl leading-none text-leaf sm:text-7xl">50–100</p>
         <p className="mt-5 text-ink">
           As a first step, Curly Gurly proposes planting 50–100 established nursery trees on school campuses in
           Bengaluru, supported by a portion of AB&apos;s income as Vanaprastha Youth Ambassador. We are in talks with a
@@ -56,7 +56,7 @@ export default function Vision() {
               <div className="mb-6 flex h-32 items-end border-b-2 border-lime/60 sm:h-64 lg:-mr-8 [&>svg]:shrink-0 [&>svg]:origin-bottom-left max-sm:[&>svg]:scale-50">
                 <Sprout pairs={i + 1} />
               </div>
-              <span className="font-display text-5xl text-lime">{r.when}</span>
+              <span className="font-display text-4xl text-lime">{r.when}</span>
               <h3 className="h3 mt-3 text-paper">{r.title}</h3>
               <p className="mt-2">{r.text}</p>
             </li>

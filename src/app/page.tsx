@@ -124,7 +124,7 @@ export default function Home() {
                   placeholder="blur"
                   className="object-cover transition-transform duration-500 group-hover:scale-104"
                 />
-                <span className="absolute bottom-0 left-0 rounded-tr-[2rem] bg-paper py-4 pr-10 pl-6 font-display text-xl text-ink underline-offset-4 sm:text-2xl group-hover:underline">
+                <span className="absolute bottom-0 left-0 rounded-tr-[2rem] bg-paper py-4 pr-10 pl-6 font-display text-xl text-ink underline-offset-4 sm:text-[1.375rem] group-hover:underline">
                   {f.title}
                 </span>
               </Link>
@@ -151,7 +151,7 @@ export default function Home() {
         <dl className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {people.map((p) => (
             <div key={p.who} className="tile">
-              <dt className="font-display text-2xl text-ocean">{p.who}</dt>
+              <dt className="font-display text-[1.375rem] text-ocean">{p.who}</dt>
               <dd className="mt-2">{p.what}</dd>
             </div>
           ))}

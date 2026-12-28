@@ -6,7 +6,6 @@ import type { Field } from "@/lib/form-field";
 import { FormField } from "./form-field";
 import type { Endpoint } from "./submit-form";
 import { useForm } from "./use-form";
-import { useToast } from "./use-toast";
 
 type Props = {
   endpoint: Endpoint;
@@ -17,18 +16,7 @@ type Props = {
 };
 
 export function Form({ endpoint, fields, consent, submit, success }: Props) {
-  const { formRef, status, errors, failure, answers, isRequired, onSubmit, onAgeChange } = useForm(endpoint, fields);
-  const [toast, setToast] = useToast();
-
-  async function copy() {
-    const given = answers();
-    try {
-      await navigator.clipboard.writeText(fields.map((f) => `${f.label}: ${given[f.name]?.trim() || "-"}`).join("\n"));
-      setToast("Your answers have been copied.");
-    } catch {
-      setToast("Copying was blocked by your browser. Please select the text by hand.");
-    }
-  }
+  const { formRef, status, errors, failure, isRequired, onSubmit, onAgeChange } = useForm(endpoint, fields);
 
   if (status === "sent") return <Success {...success} />;
 
@@ -76,22 +64,16 @@ export function Form({ endpoint, fields, consent, submit, success }: Props) {
           <div className="rounded-lg border-2 border-danger p-4 text-ink">
             <p className="font-semibold">{failure}</p>
             <p className="mt-1">
-              You can also copy your answers and email them to <MailLink />.
+              Please try again in a few minutes, or write to us at <MailLink />.
             </p>
           </div>
         )}
       </div>
 
-      <div className="col-span-2 flex flex-wrap gap-3">
+      <div className="col-span-2">
         <button type="submit" className="btn btn-primary" aria-disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : submit}
         </button>
-        <button type="button" className="btn btn-outline" onClick={copy}>
-          Copy responses
-        </button>
-      </div>
-      <div role="status" className="fixed bottom-6 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2">
-        {toast && <p className="rounded-full bg-ink px-6 py-3 font-semibold text-paper shadow-lg">{toast}</p>}
       </div>
     </form>
   );

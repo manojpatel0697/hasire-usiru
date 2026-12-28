@@ -58,7 +58,7 @@ export function Loop() {
               <h3 className="text-lg">
                 <span className="text-leaf">{i + 1}.</span> {s.title}
               </h3>
-              <p className="mt-1 text-[0.95rem]">{s.text}</p>
+              <p className="mt-1 text-sm">{s.text}</p>
             </li>
           );
         })}

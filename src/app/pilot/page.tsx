@@ -22,7 +22,7 @@ export default function Pilot() {
         <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
           <div>
             <h1 className="h1">Where we begin</h1>
-            <p className="mt-5 font-display text-2xl text-ink">Our first school will be announced soon</p>
+            <p className="mt-5 font-display text-xl text-ink sm:text-2xl">Our first school will be announced soon</p>
             <p className="mt-6 border-l-4 border-terra pl-5 text-ink">
               <strong className="font-semibold text-terra">Proposed pilot.</strong> We are in talks with a school in
               Bengaluru and will announce it soon. Nothing on this page has been agreed or built yet.

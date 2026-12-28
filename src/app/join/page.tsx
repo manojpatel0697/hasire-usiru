@@ -34,7 +34,7 @@ export default function Join() {
           </div>
         </div>
         <div className="order-1 lg:order-2 lg:rounded-card lg:border lg:border-hair lg:bg-paper lg:p-10">
-          <h1 className="text-4xl leading-tight lg:text-5xl">Become a Green Warrior</h1>
+          <h1 className="text-3xl leading-tight sm:text-4xl">Become a Green Warrior</h1>
           <p className="mt-4 mb-6">
             Take the first step towards a greener tomorrow. Tell us a little about yourself and the change you want to
             create.

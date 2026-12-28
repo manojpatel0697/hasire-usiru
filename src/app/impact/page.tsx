@@ -43,7 +43,7 @@ export default function Impact() {
           {measures.map((m) => (
             <li key={m.title} className="flex flex-col rounded-card rounded-tr-[3.5rem] bg-sky p-6 pr-8">
               <h3 className="text-xl leading-snug text-ocean">{m.title}</h3>
-              <dl className="mt-4 space-y-2 text-[0.95rem]">
+              <dl className="mt-4 space-y-2 text-sm">
                 <div>
                   <dt className="inline font-semibold text-ink">How: </dt>
                   <dd className="inline">{m.how}</dd>

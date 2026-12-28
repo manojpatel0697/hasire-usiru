@@ -88,7 +88,7 @@ export default function About() {
 
       <Section tone="mist" className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <div>
-          <p lang="kn" className="font-kannada text-5xl leading-tight text-forest sm:text-7xl xl:text-[5.5rem]">
+          <p lang="kn" className="font-kannada text-5xl leading-tight text-forest sm:text-6xl xl:text-7xl">
             ಹಸಿರೇ ಉಸಿರು
           </p>
           <p className="mt-4 text-lg">

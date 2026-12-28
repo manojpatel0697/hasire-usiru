@@ -64,5 +64,5 @@ export function useForm(endpoint: Endpoint, fields: Field[]) {
 
   const onAgeChange = (age: string) => setMinor(isMinor(age));
 
-  return { formRef, status, errors, failure, answers, isRequired, onSubmit, onAgeChange };
+  return { formRef, status, errors, failure, isRequired, onSubmit, onAgeChange };
 }
