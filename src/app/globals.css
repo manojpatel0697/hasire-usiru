@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Palette taken from the logo: leaf greens, the globe's ocean blue, and the
+ * terracotta of the Kannada mark. Contrast ratios are noted against the
+ * surface each colour is used on; WCAG AA needs 4.5 for text, 3 for controls.
+ */
+@theme {
+  --color-*: initial;
+  --color-paper: #ffffff;
+  --color-mist: #f1f6ee;
+  --color-sky: #e6f0f8;
+  --color-ink: #12281c; /* 15.6 on paper */
+  --color-body: #3b4d42; /* 9.0 on paper, 8.2 on mist */
+  --color-line: #7d8f83; /* 3.4 on paper, form borders */
+  --color-hair: #d3dfd2; /* decorative rules only */
+  --color-forest: #0f3d26; /* 12.2 with white */
+  --color-on-forest: #d5e5d8; /* 9.3 on forest */
+  --color-leaf: #2b7a1f; /* 5.4 on paper */
+  --color-lime: #b9e34b; /* 8.3 on forest */
+  --color-ocean: #0b4f8a; /* 8.4 on paper */
+  --color-terra: #a8431f; /* 6.0 on paper */
+  --color-danger: #b3261e; /* 6.5 on paper */
+
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-kannada: var(--font-kn), "Noto Sans Kannada", sans-serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-base leading-relaxed text-body antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ocean);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-14;
+  }
+  .section {
+    @apply py-16 lg:py-28;
+  }
+  .h1 {
+    @apply text-[2.5rem] leading-[1.08] sm:text-6xl lg:text-7xl;
+  }
+  .h2 {
+    @apply text-3xl leading-tight sm:text-4xl lg:text-5xl;
+  }
+  .h3 {
+    @apply text-xl leading-snug sm:text-2xl;
+  }
+  .lead {
+    @apply text-lg leading-relaxed sm:text-xl;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border-2 px-7 py-2.5 text-center font-semibold transition-colors duration-150;
+  }
+  .btn-primary {
+    @apply border-forest bg-forest text-paper hover:border-leaf hover:bg-leaf;
+  }
+  .btn-outline {
+    @apply border-forest bg-paper text-forest hover:bg-mist;
+  }
+  .btn-lime {
+    @apply border-lime bg-lime text-forest hover:border-paper hover:bg-paper;
+  }
+  .link {
+    @apply font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-forest;
+  }
+  .card {
+    @apply rounded-card border border-hair bg-paper p-6 sm:p-7;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-paper px-4 py-3 text-base text-ink aria-invalid:border-2 aria-invalid:border-danger;
+  }
+  .prose-page h2 {
+    @apply mt-12 mb-3 text-2xl;
+  }
+  .prose-page p,
+  .prose-page ul {
+    @apply mb-4 max-w-[68ch];
+  }
+  .prose-page ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+}
+
+/* Page changes cross-fade; the header stays put. */
+::view-transition-old(.page) {
+  animation: 120ms ease-out both fade-out;
+}
+::view-transition-new(.page) {
+  animation: 220ms ease-out both fade-in;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0s !important;
+  }
+}

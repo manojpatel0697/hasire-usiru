@@ -11,20 +11,41 @@ Needs Node 22 or newer.
 
 Open http://localhost:3000. In PowerShell, set the variable first with `$env:MAIL_DRY_RUN=1`. With it on, forms work but no email is sent.
 
-| Command | What it does |
-| --- | --- |
-| `npm run build` then `npm start` | Production build and server |
-| `npm test` | Validation, rate-limit and retry tests |
-| `npm run test:e2e` | Every page and form in Chrome, Firefox, Safari's engine and two phones (build first) |
-| `npm run typecheck` | Type errors |
+| Command                          | What it does                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------ |
+| `npm run build` then `npm start` | Production build and server                                                          |
+| `npm test`                       | Validation, rate-limit and retry tests                                               |
+| `npm run test:e2e`               | Every page and form in Chrome, Firefox, Safari's engine and two phones (build first) |
+| `npm run typecheck`              | Type errors                                                                          |
 
-## Change the content
+## How the code is arranged
 
-- Features, milestones, measures, films and FAQs: `lib/content.ts`
-- Page text: `app/<page>/page.tsx`
-- Email address and menus: `lib/site.ts`
-- Colours: top of `app/globals.css`, with contrast ratios noted
-- Pictures: `assets/`. Films: `public/films/`
+| Folder                     | What belongs there                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `src/app/`                 | Addresses: one folder per page, plus the form and health endpoints. Layout only, no long lists of text |
+| `src/content/`             | The words and lists for each page, one file per page                                                   |
+| `src/components/ui/`       | Building blocks used across pages: section, hero, call to action                                       |
+| `src/components/sections/` | Larger pieces that show content: the loop, the films, the team picture                                 |
+| `src/components/layout/`   | Header, footer, cookie choice, WhatsApp button                                                         |
+| `src/components/forms/`    | The form: `form.tsx` is how it looks, `use-form.ts` is what it does                                    |
+| `src/server/`              | Runs only on the server: settings, email, spam limits, security policy                                 |
+| `src/lib/`                 | Small helpers for both sides: form rules, page titles, search-engine data                              |
+| `src/config/`              | Email address, site name and menus                                                                     |
+| `tests/`                   | `unit/` for the rules, `e2e/` for every page and form in real browsers                                 |
+
+Dependencies point one way: `app` uses `components`, `content` and `server`; `components` uses `content`; all of them may use `lib` and `config`. `npm run lint` fails if something points the wrong way.
+
+### Common changes
+
+- **Text or lists on a page**: `src/content/<page>.ts`. Headings and paragraphs are in `src/app/<page>/page.tsx`.
+- **Email address or menus**: `src/config/`
+- **A setting**: add it to `src/server/env.ts` and `.env.example`. No other file reads `process.env`.
+- **A new form**: add its rules to `src/lib/form-schemas.ts`, its email to `src/server/mail/messages.ts`, and one entry to `src/server/forms.ts`.
+- **A new page**: add `src/app/<name>/page.tsx` and a line in `src/config/navigation.ts`, which also feeds the sitemap.
+- **Colours**: top of `src/app/globals.css`, with contrast ratios noted
+- **Pictures**: `src/assets/`. Films: `public/films/`
+
+Run `npm run check` before you push.
 
 ## First launch on Vercel
 

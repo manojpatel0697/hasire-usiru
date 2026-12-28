@@ -3,7 +3,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Every test gets its own address so the per-IP rate limit does not link them.
 test.beforeEach(async ({ context }) => {
-  await context.route("**/api/**", (route) => route.continue({ headers: { ...route.request().headers(), "x-forwarded-for": randomUUID() } }));
+  await context.route("**/api/**", (route) =>
+    route.continue({ headers: { ...route.request().headers(), "x-forwarded-for": randomUUID() } }),
+  );
 });
 
 async function fill(page: Page, age: string) {
@@ -33,7 +35,9 @@ test("registration asks for a guardian under 18, then sends", async ({ page }) =
 });
 
 test("a server failure keeps the answers and explains what to do", async ({ page }) => {
-  await page.route("**/api/register", (r) => r.fulfill({ status: 502, json: { message: "We could not send this just now. Your answers are still here." } }));
+  await page.route("**/api/register", (r) =>
+    r.fulfill({ status: 502, json: { message: "We could not send this just now. Your answers are still here." } }),
+  );
   await page.goto("/join");
   await fill(page, "30");
   await page.getByRole("button", { name: "Send registration" }).click();
@@ -55,10 +59,19 @@ test("enquiry form sends", async ({ page }) => {
 
 test("the API refuses bad requests", async ({ request, baseURL }) => {
   test.skip(test.info().project.name !== "chromium", "server only");
-  const data = { name: "A B", email: "a@example.com", topic: "Something else", message: "Hello there team", consent: true };
+  const data = {
+    name: "A B",
+    email: "a@example.com",
+    topic: "Something else",
+    message: "Hello there team",
+    consent: true,
+  };
   const ip = randomUUID();
   const post = (over: object = {}, headers: Record<string, string> = {}) =>
-    request.post("/api/enquiry", { data: { id: randomUUID(), elapsed: 9000, data, ...over }, headers: { origin: baseURL!, "x-forwarded-for": ip, ...headers } });
+    request.post("/api/enquiry", {
+      data: { id: randomUUID(), elapsed: 9000, data, ...over },
+      headers: { origin: baseURL!, "x-forwarded-for": ip, ...headers },
+    });
 
   expect((await post({}, { origin: "https://evil.example" })).status()).toBe(403);
   expect((await post({ data: { ...data, email: "x" } })).status()).toBe(422);

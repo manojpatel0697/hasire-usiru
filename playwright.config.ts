@@ -23,6 +23,14 @@ export default defineConfig({
     command: "npm start",
     url: `${baseURL}/api/health`,
     reuseExistingServer: !process.env.CI,
-    env: { PORT: "3100", HOSTNAME: "localhost", SITE_URL: baseURL, MAIL_DRY_RUN: "1", MAIL_FROM: "", GA_ID: "", WHATSAPP_NUMBER: "" },
+    env: {
+      PORT: "3100",
+      HOSTNAME: "localhost",
+      SITE_URL: baseURL,
+      MAIL_DRY_RUN: "1",
+      MAIL_FROM: "",
+      GA_ID: "",
+      WHATSAPP_NUMBER: "",
+    },
   },
 });

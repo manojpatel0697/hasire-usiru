@@ -1,7 +1,20 @@
-import AxeBuilder from "@axe-core/playwright";
+import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const paths = ["/", "/about", "/pilot", "/green-school", "/vision-2047", "/impact", "/green-gang", "/join", "/contact", "/privacy", "/terms", "/cookies"];
+const paths = [
+  "/",
+  "/about",
+  "/pilot",
+  "/green-school",
+  "/vision-2047",
+  "/impact",
+  "/green-gang",
+  "/join",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/cookies",
+];
 
 for (const path of paths) {
   test(`${path} is healthy`, async ({ page }) => {
@@ -17,11 +30,15 @@ for (const path of paths) {
 
     for (const width of [320, page.viewportSize()!.width]) {
       await page.setViewportSize({ width, height: 900 });
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
       expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
     }
 
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+      .analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
     expect(problems).toEqual([]);
   });
@@ -34,7 +51,10 @@ test("titles are unique and every internal link and anchor works", async ({ page
   for (const path of paths) {
     await page.goto(path);
     titles.add(await page.title());
-    for (const href of await page.locator("a[href^='/'], a[href^='#']").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))) links.add(href);
+    for (const href of await page
+      .locator("a[href^='/'], a[href^='#']")
+      .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)))
+      links.add(href);
   }
   expect(titles.size).toBe(paths.length);
   for (const link of links) {
@@ -50,14 +70,19 @@ test("every picture loads and is resized for the screen", async ({ page, request
   const small = new Set<string>();
   for (const path of paths) {
     await page.goto(path);
-    for (const src of await page.locator("img[srcset]").evaluateAll((is) => is.map((i) => (i as HTMLImageElement).srcset.split(" ")[0]))) small.add(src);
+    for (const src of await page
+      .locator("img[srcset]")
+      .evaluateAll((is) => is.map((i) => (i as HTMLImageElement).srcset.split(" ")[0])))
+      small.add(src);
   }
   expect(small.size).toBeGreaterThan(10);
   for (const src of small) {
     const res = await request.get(src, { headers: { accept: "image/webp" } });
     expect(res.status(), src).toBe(200);
     // The smallest size of a photo is a few KB; the originals are 100 to 400 KB.
-    expect((await res.body()).byteLength, src).toBeLessThan(Number(new URL(src, "http://x").searchParams.get("w")) * 250);
+    expect((await res.body()).byteLength, src).toBeLessThan(
+      Number(new URL(src, "http://x").searchParams.get("w")) * 250,
+    );
   }
 });
 
@@ -87,6 +112,13 @@ test("menu, keyboard and logo work", async ({ page, isMobile }) => {
     await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Impact" }).click();
     await expect(page).toHaveURL("/impact");
     await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
+    await button.click();
+    await page.goBack();
+    await expect(page).toHaveURL("/about");
+    await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
+    await page.goForward();
+    await expect(page).toHaveURL("/impact");
+    await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
   } else {
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Pilot" }).click();
     await expect(page).toHaveURL("/pilot");
@@ -102,13 +134,17 @@ test("security headers and private files", async ({ request }) => {
   expect(h["x-frame-options"]).toBe("DENY");
   expect(h["strict-transport-security"]).toBeTruthy();
   expect(h["x-powered-by"]).toBeUndefined();
-  for (const path of ["/.env", "/.git/config", "/package.json"]) expect((await request.get(path)).status(), path).toBe(404);
-  for (const path of ["/sitemap.xml", "/robots.txt", "/og.jpg", "/favicon.ico", "/icon.png"]) expect((await request.get(path)).status(), path).toBe(200);
+  for (const path of ["/.env", "/.git/config", "/package.json"])
+    expect((await request.get(path)).status(), path).toBe(404);
+  for (const path of ["/sitemap.xml", "/robots.txt", "/og.jpg", "/favicon.ico", "/icon.png"])
+    expect((await request.get(path)).status(), path).toBe(200);
 });
 
 test("film posters wait until the visitor scrolls to them", async ({ page }) => {
   const posters: string[] = [];
-  page.on("request", (r) => { if (/\/films\/.*\.webp/.test(r.url())) posters.push(r.url()); });
+  page.on("request", (r) => {
+    if (/\/films\/.*\.webp/.test(r.url())) posters.push(r.url());
+  });
   await page.goto("/green-school", { waitUntil: "load" });
   expect(posters).toEqual([]);
   await page.locator("video").first().scrollIntoViewIfNeeded();
