@@ -1,51 +1,36 @@
 import type { NextConfig } from "next";
 
-const isDev = process.env.NODE_ENV === "development";
+// Vercel builds and compresses its own way. These settings are for running on a server.
+const onServer: NextConfig = process.env.VERCEL
+  ? {}
+  : {
+      output: "standalone",
+      compress: false, // Caddy compresses in front of the app
+      // The tracer misses sharp's native libraries, which silently turns off image resizing.
+      outputFileTracingIncludes: { "/**": ["node_modules/sharp/**/*", "node_modules/@img/**/*"] },
+    };
 
-// 'unsafe-inline' is needed because the pages are pre-built: Next.js puts small inline
-// scripts in them, and one-time nonces would force every page to be built per visit.
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
-  "font-src 'self'",
-  "media-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
-
-const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+const config: NextConfig = {
+  ...onServer,
   poweredByHeader: false,
-  experimental: {
-    // The registration form is the only thing sent to the server, and it is small.
-    serverActions: { bodySizeLimit: "50kb" },
-  },
+  productionBrowserSourceMaps: false,
+  images: { formats: ["image/webp"], qualities: [75, 82], minimumCacheTTL: 2678400 },
   async headers() {
     return [
       {
-        source: "/(.*)",
+        source: "/:path*",
         headers: [
-          { key: "Content-Security-Policy", value: csp },
-          { key: "Strict-Transport-Security", value: "max-age=31536000" },
-          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
         ],
       },
-      {
-        source: "/films/:file*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
-      },
+      { source: "/films/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
     ];
   },
 };
 
-export default nextConfig;
+export default config;

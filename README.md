@@ -1,50 +1,60 @@
-# The Green Gang
+# Hasire Usiru website
 
-Next.js (App Router) website for The Green Gang, an initiative by Curly Gurly.
+Next.js site for Hasire Usiru and The Green Gang. It is hosted on Vercel and sends form emails through Amazon SES. There is no database, no login and no admin area.
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build && npm start
-npm test         # after a build: checks pages, links, headers and form rules
-```
+## Run it on your computer
 
-- Page copy lists: `src/lib/content.ts`. Contact email, navigation and site URL: `src/lib/site.ts`.
-- Photos: `src/images`. Films and posters: `public/films`.
-- Set `NEXT_PUBLIC_SITE_URL` if the site is not served from `https://thegreengang.life`.
-- Colours: the tokens at the top of `src/app/globals.css`. Gold is for shapes, or text on emerald. It is too pale for text on light backgrounds.
+Needs Node 22 or newer.
 
-## Registration form (Amazon SES)
+    npm install
+    MAIL_DRY_RUN=1 npm run dev
 
-The form is sent by `src/app/join/actions.ts`. Each registration is emailed to the team; the site stores nothing.
+Open http://localhost:3000. In PowerShell, set the variable first with `$env:MAIL_DRY_RUN=1`. With it on, forms work but no email is sent.
 
-1. In Amazon SES, in Mumbai (`ap-south-1`), verify the domain `thegreengang.life` and the address `ab@vanaprastha.life`. New accounts can only email verified addresses, up to 200 a day. That is enough here, because every registration goes to that one address.
-2. In IAM, create a user with no console access, attach `deploy/ses-policy.json` and create an access key. The policy only allows email from `hello@thegreengang.life`.
-3. In Vercel, set the variables listed in `.env.example`, then redeploy. Mark the two AWS keys as sensitive. If they are missing, Vercel supplies placeholder keys that cannot send email.
+| Command | What it does |
+| --- | --- |
+| `npm run build` then `npm start` | Production build and server |
+| `npm test` | Validation, rate-limit and retry tests |
+| `npm run test:e2e` | Every page and form in Chrome, Firefox, Safari's engine and two phones (build first) |
+| `npm run typecheck` | Type errors |
 
-Until this is set up, the form shows an error, keeps the visitor's answers and offers Copy responses.
+## Change the content
 
-## Hosting on Vercel
+- Features, milestones, measures, films and FAQs: `lib/content.ts`
+- Page text: `app/<page>/page.tsx`
+- Email address and menus: `lib/site.ts`
+- Colours: top of `app/globals.css`, with contrast ratios noted
+- Pictures: `assets/`. Films: `public/films/`
 
-`vercel.json` runs the server code in Mumbai (`bom1`). Vercel detects everything else. From this folder:
+## First launch on Vercel
 
-```powershell
-npx vercel login
-npx vercel            # test address
-npx vercel --prod     # the real site
-```
+1. **Check the GitHub repository.** The code holds no passwords or keys, so it is safe either way, but make it private if the code should not be public. Never commit a `.env` file.
+2. **Import it in Vercel**: Add New > Project > pick the repository. `vercel.json` already selects Next.js and the Mumbai region.
+3. **Verify the domain in SES** (Mumbai, `ap-south-1`): SES > Identities > Create identity > Domain. Add the DKIM records it gives you to your DNS. Add a DMARC record too: `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:<your address>`.
+4. **Leave the SES sandbox**: SES > Account dashboard > Request production access. Until AWS approves this, SES only delivers to addresses you have verified, so acknowledgements to visitors will not arrive.
+5. **Make a sending key**: in IAM, create a user with no console access, attach the policy in `deploy/ses-policy.json`, and create an access key. It can send mail from one address and do nothing else.
+6. **Add the settings** listed in `.env.example` under Project > Settings > Environment Variables. Mark the secret key as Sensitive. Add the real keys to Production only, and set `MAIL_DRY_RUN=1` for Preview so test links never send email.
+7. **Connect Redis**: Storage > Upstash for Redis > connect to this project. Check that it adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or the `UPSTASH_REDIS_REST_` names). Without it the form still works, but the spam limit is weak because every copy of the app counts separately.
+8. **Add the domain**: Settings > Domains > `hasireusiru.life`. Add `www` as well and set it to redirect. HTTPS is automatic.
+9. **Redeploy**, then send one real registration and one enquiry, and see that both arrive.
 
-To go back to an earlier version, use Instant Rollback in the Vercel dashboard. Logs are under the project's Logs tab.
+Every push to `main` goes live and every other branch gets a private preview link. To make Vercel wait for the GitHub tests, turn on Deployment Checks in the project settings.
 
-**Domain.** In the project's Settings > Domains, add `thegreengang.life` and `www.thegreengang.life`, and set `www` to redirect to `thegreengang.life`. Add the DNS records Vercel shows at GoDaddy. Do not set the redirect the other way: page addresses, the sitemap and search settings all use the version without `www`.
+## Look after it
 
-## Before going live
+- **Undo a bad release**: Vercel > Deployments > the last good one > Instant Rollback.
+- **Logs**: Vercel > Logs. Each form post writes one JSON line with no personal details. Filter for `"level":"error"` to find failed sends.
+- **Speed**: Vercel > Observability shows response times, including p95.
+- **Uptime alerts**: point any uptime service at `https://hasireusiru.life/api/health`.
+- **Keys**: replace the SES access key once a year, or at once if it may have leaked.
+- **Backups**: the code is in Git. The site stores no registrations; they live in the team's mailbox, so back that up.
 
-1. Have `/privacy` and `/terms` checked by someone who knows Indian data protection law. They are drafts.
-2. Keep the code in a private Git repository. `.github/` then runs the checks on every change and proposes dependency updates.
-3. Run `curl -I https://thegreengang.life` and check that `content-security-policy` and `strict-transport-security` appear.
-4. Send one real registration and confirm that it arrives.
-5. Point an uptime monitor at `https://thegreengang.life/api/health`.
-6. Submit `https://thegreengang.life/sitemap.xml` in Google Search Console.
+## Moving to EC2 later
 
-Logs are single JSON lines. Search for `registration_failed`, `registration_not_configured` or `server_error`. They never contain what visitors typed.
+`Dockerfile`, `deploy/` and the manual "Deploy to EC2" workflow run the same site on one EC2 instance, with an IAM role in place of keys. Create the stack from `deploy/aws.yml`, copy its outputs into GitHub Actions variables, point the DNS at its IP address and run the workflow. Update the hosting line in the privacy policy when you do. The template has been checked with a linter but has not been run in an AWS account.
+
+## Things to know
+
+- **Children use this site.** India's DPDP Act bars tracking and targeted advertising aimed at children. Analytics is off. Setting `GA_ID` turns on Google Analytics behind a consent banner; take legal advice first.
+- **Guardian consent.** For under 18s, wait for the guardian's emailed reply before any contact. A ticked box alone is weak proof of consent.
+- **Films** have had their music removed because its licence is not known.

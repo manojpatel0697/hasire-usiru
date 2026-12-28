@@ -1,22 +1,32 @@
-name: Checks
+name: Test
 on:
-  push:
-    branches: [main]
+  push: { branches: [main] }
   pull_request:
-permissions:
-  contents: read
+permissions: { contents: read }
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}" }
+
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm audit --audit-level=high
-      - run: npm run lint
-      - run: npm run build
+      - run: npm run typecheck
       - run: npm test
+
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { project: [chromium, firefox, webkit, android, iphone] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run build
+      - run: npm run test:e2e -- --project=${{ matrix.project }}

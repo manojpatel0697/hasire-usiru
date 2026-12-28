@@ -1,0 +1,30 @@
+services:
+  app:
+    image: ${IMAGE:?set by deploy.sh}
+    restart: unless-stopped
+    env_file: .env
+    read_only: true
+    tmpfs: ["/tmp"]
+    volumes: ["image-cache:/app/.next/cache"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 600m
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+    # No published port: only Caddy can reach the app, which is why its client IP header can be trusted.
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment: { DOMAIN: "${DOMAIN:?set DOMAIN in .env}" }
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+      - ./logs:/var/log/caddy
+
+volumes:
+  image-cache:
+  caddy-data:
+  caddy-config:

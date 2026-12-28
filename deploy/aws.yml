@@ -1,0 +1,182 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Hasire Usiru website. One EC2 instance, SES sending permission, an image registry and keyless deploys from GitHub.
+
+Parameters:
+  DomainName: { Type: String, Default: hasireusiru.life }
+  MailFrom: { Type: String, Default: hello@hasireusiru.life, Description: Sender address on a domain verified in SES. }
+  MailTo: { Type: String, Default: ab@vanaprastha.life, Description: Where registrations and enquiries are delivered. }
+  AlertEmail: { Type: String, Description: Receives server alarms. AWS emails a confirmation link first. }
+  GitHubRepo: { Type: String, Description: "owner/name of the GitHub repository allowed to deploy", AllowedPattern: "[^/]+/[^/]+" }
+  CreateGitHubProvider: { Type: String, Default: "yes", AllowedValues: ["yes", "no"], Description: Choose no if this AWS account already has the GitHub OIDC provider. }
+  InstanceType: { Type: String, Default: t3.small, AllowedValues: [t3.micro, t3.small, t3.medium] }
+  VpcId: { Type: "AWS::EC2::VPC::Id", Description: The default VPC is fine. }
+  SubnetId: { Type: "AWS::EC2::Subnet::Id", Description: A public subnet in that VPC. }
+  Ami: { Type: "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>", Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 }
+
+Conditions:
+  MakeProvider: !Equals [!Ref CreateGitHubProvider, "yes"]
+
+Resources:
+  Images:
+    Type: AWS::ECR::Repository
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      EmptyOnDelete: true
+      ImageTagMutability: IMMUTABLE
+      ImageScanningConfiguration: { ScanOnPush: true }
+      LifecyclePolicy:
+        LifecyclePolicyText: '{"rules":[{"rulePriority":1,"selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}'
+
+  ServerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: ec2.amazonaws.com }, Action: "sts:AssumeRole" }]
+      ManagedPolicyArns: [!Sub "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"]
+      Policies:
+        - PolicyName: site
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource: "*"
+                Condition: { StringEquals: { "ses:FromAddress": !Ref MailFrom } }
+              - { Effect: Allow, Action: "ecr:GetAuthorizationToken", Resource: "*" }
+              - { Effect: Allow, Action: ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"], Resource: !GetAtt Images.Arn }
+
+  ServerProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties: { Roles: [!Ref ServerRole] }
+
+  Firewall:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Web traffic only. There is no SSH port; use Session Manager.
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0, Description: HTTP redirect and certificates }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: HTTPS }
+        - { IpProtocol: udp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: HTTP/3 }
+
+  Server:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref Ami
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref ServerProfile
+      SubnetId: !Ref SubnetId
+      SecurityGroupIds: [!Ref Firewall]
+      # Session tokens are required. Two hops let the app container reach the role credentials.
+      MetadataOptions: { HttpTokens: required, HttpPutResponseHopLimit: 2 }
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeType: gp3, VolumeSize: 20, Encrypted: true }
+      Tags: [{ Key: Name, Value: hasire-usiru }]
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y docker jq
+          mkdir -p /usr/local/lib/docker/cli-plugins /opt/hasire-usiru
+          cd /tmp
+          base=https://github.com/docker/compose/releases/download/v5.8.1
+          curl -fsSLO "$base/docker-compose-linux-x86_64"
+          curl -fsSLO "$base/docker-compose-linux-x86_64.sha256"
+          sha256sum -c docker-compose-linux-x86_64.sha256
+          install -m 755 docker-compose-linux-x86_64 /usr/local/lib/docker/cli-plugins/docker-compose
+          fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+          echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          cat > /opt/hasire-usiru/.env <<'ENV'
+          DOMAIN=${DomainName}
+          SITE_URL=https://${DomainName}
+          AWS_REGION=${AWS::Region}
+          MAIL_FROM="Hasire Usiru <${MailFrom}>"
+          MAIL_TO=${MailTo}
+          ENV
+          chmod 600 /opt/hasire-usiru/.env
+          systemctl enable --now docker
+
+  Address:
+    Type: AWS::EC2::EIP
+    Properties: { InstanceId: !Ref Server }
+
+  Alerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription: [{ Protocol: email, Endpoint: !Ref AlertEmail }]
+
+  ServerDown:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The server failed its health checks. AWS tries to recover it automatically.
+      Namespace: AWS/EC2
+      MetricName: StatusCheckFailed_System
+      Dimensions: [{ Name: InstanceId, Value: !Ref Server }]
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 3
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      AlarmActions: [!Ref Alerts, !Sub "arn:${AWS::Partition}:automate:${AWS::Region}:ec2:recover"]
+      OKActions: [!Ref Alerts]
+
+  ServerBusy:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: CPU has been above 80% for 15 minutes.
+      Namespace: AWS/EC2
+      MetricName: CPUUtilization
+      Dimensions: [{ Name: InstanceId, Value: !Ref Server }]
+      Statistic: Average
+      Period: 300
+      EvaluationPeriods: 3
+      Threshold: 80
+      ComparisonOperator: GreaterThanThreshold
+      AlarmActions: [!Ref Alerts]
+
+  GitHubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If [MakeProvider, !Ref GitHubProvider, !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "token.actions.githubusercontent.com:aud": sts.amazonaws.com
+                "token.actions.githubusercontent.com:sub": !Sub "repo:${GitHubRepo}:environment:production"
+      Policies:
+        - PolicyName: deploy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: "ecr:GetAuthorizationToken", Resource: "*" }
+              - Effect: Allow
+                Action: ["ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:CompleteLayerUpload", "ecr:GetDownloadUrlForLayer", "ecr:InitiateLayerUpload", "ecr:PutImage", "ecr:UploadLayerPart"]
+                Resource: !GetAtt Images.Arn
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Server}"
+                  - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}::document/AWS-RunShellScript"
+              - { Effect: Allow, Action: "ssm:GetCommandInvocation", Resource: "*" }
+
+Outputs:
+  IpAddress: { Value: !Ref Address, Description: "Point the A records for the domain and www here" }
+  AWSREGION: { Value: !Ref "AWS::Region", Description: "GitHub variable AWS_REGION" }
+  AWSDEPLOYROLE: { Value: !GetAtt DeployRole.Arn, Description: "GitHub variable AWS_DEPLOY_ROLE" }
+  AWSINSTANCEID: { Value: !Ref Server, Description: "GitHub variable AWS_INSTANCE_ID" }
+  AWSIMAGEREPO: { Value: !GetAtt Images.RepositoryUri, Description: "GitHub variable AWS_IMAGE_REPO" }

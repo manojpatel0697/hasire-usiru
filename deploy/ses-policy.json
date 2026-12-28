@@ -5,9 +5,7 @@
       "Effect": "Allow",
       "Action": "ses:SendEmail",
       "Resource": "*",
-      "Condition": {
-        "StringEquals": { "ses:FromAddress": "hello@thegreengang.life" }
-      }
+      "Condition": { "StringEquals": { "ses:FromAddress": "hello@hasireusiru.life" } }
     }
   ]
 }
