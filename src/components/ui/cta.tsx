@@ -12,7 +12,7 @@ const join: Action = { href: "/join", label: "Join the Green Gang" };
 export function Cta({ title, text, action = join, second }: Props) {
   return (
     <section className="on-dark relative overflow-hidden bg-forest text-on-forest">
-      <div className="relative h-60 overflow-hidden rounded-bl-[7rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:rounded-tl-[14rem] lg:rounded-bl-none">
+      <div className="relative h-36 overflow-hidden rounded-bl-[5rem] sm:h-52 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:rounded-tl-[9rem] lg:rounded-bl-none">
         <Image
           src={hands}
           alt=""
@@ -22,7 +22,7 @@ export function Cta({ title, text, action = join, second }: Props) {
           className="object-cover"
         />
       </div>
-      <div className="wrap section">
+      <div className="wrap py-9 lg:py-12">
         <div className="lg:w-1/2">
           <h2 className="h2 text-paper">
             {title.split(/(?<=\.) /).map((sentence, i) => (
@@ -32,8 +32,8 @@ export function Cta({ title, text, action = join, second }: Props) {
               </Fragment>
             ))}
           </h2>
-          <p className="lead mt-5 max-w-xl">{text}</p>
-          <div className="mt-9 flex flex-wrap gap-4">
+          <p className="mt-3 max-w-xl text-lg">{text}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link href={action.href} className="btn btn-lime">
               {action.label}
             </Link>
