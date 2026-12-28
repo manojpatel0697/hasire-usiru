@@ -44,9 +44,10 @@ export default function Pilot() {
         <h2 className="h2 max-w-3xl">The whole school becomes a living laboratory</h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-16">
           <p>
-            The plan uses places a school already has. Compound walls and playground boundaries hold solar-powered
-            GrowBoxes: portable 40 by 10 foot shipping containers with vegetables growing inside. Sunny corridors and
-            balconies hold hydroponic troughs, set so they never block movement. Unused corners become vertical gardens.
+            The plan uses places a school already has. Solar-powered GrowBoxes stand along compound walls and playground
+            boundaries. Each is a portable shipping container, 40 feet long and 10 feet wide, with vegetables growing
+            inside. Sunny corridors and balconies hold hydroponic troughs, set so they never block movement. Unused
+            corners become vertical gardens.
           </p>
           <p>
             Fruit-bearing trees go in open spaces and timber trees along the perimeter. School food waste becomes biogas
@@ -76,7 +77,7 @@ export default function Pilot() {
 
       <Section id="audit">
         <div className="max-w-3xl">
-          <h2 className="h2">The first request: a 12 to 15 school-day waste audit</h2>
+          <h2 className="h2">The first request: a waste audit over 12 to 15 school days</h2>
           <p className="lead mt-5">
             The idea is to turn the ordinary lunch break into a circular-economy experience, without taking time away
             from lessons. We are asking for permission to measure, not to install a biogas plant.
@@ -135,7 +136,7 @@ export default function Pilot() {
                   What they do
                 </th>
                 <th scope="col" className="py-3">
-                  What they leave to others
+                  What is off limits
                 </th>
               </tr>
             </thead>
@@ -147,7 +148,7 @@ export default function Pilot() {
                   </th>
                   <td className="block md:table-cell md:py-5 md:pr-6">{does}</td>
                   <td className="block md:table-cell md:py-5">
-                    <span className="font-semibold md:hidden">Leaves to others: </span>
+                    <span className="font-semibold md:hidden">Off limits: </span>
                     {not}
                   </td>
                 </tr>

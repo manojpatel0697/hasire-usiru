@@ -13,14 +13,14 @@ export default function Terms() {
     <LegalPage title="Terms of use" updated="28 December 2026">
       <h2>About this website</h2>
       <p>
-        This website explains Hasire Usiru and The Green Gang, an initiative by Curly Gurly, and lets people get in
+        This website explains Hasire Usiru and the Green Gang, an initiative by Curly Gurly, and lets people get in
         touch. By using it you accept these terms.
       </p>
       <h2>Proposals, not promises</h2>
       <p>
         The first pilot and the targets for 2030, 2035 and 2047 are proposals and aims. They depend on approvals,
-        funding, site studies and safety checks. Mentioning a school or a person here does not mean they have endorsed
-        the project.
+        funding, site studies and safety checks. Mentioning a person or an organisation here does not mean they have
+        endorsed the project.
       </p>
       <h2>Pictures and films</h2>
       <p>

@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/page-meta";
 export const metadata = pageMeta(
   "/about",
   "About: the roots of Hasire Usiru",
-  "Hasire Usiru means green is breath. Read the philosophy, vision, mission and objectives behind The Green Gang, a youth-led initiative by Curly Gurly.",
+  "Hasire Usiru means green is breath. Read the philosophy, vision, mission and objectives behind the Green Gang, a youth-led initiative by Curly Gurly.",
 );
 
 export default function About() {
@@ -21,7 +21,7 @@ export default function About() {
         <h1 className="h1">The roots of Hasire Usiru</h1>
         <p className="mt-6 text-xl font-semibold text-ink">Change begins when people come together.</p>
         <p className="mt-4 max-w-xl text-ink">
-          Hasire Usiru is the environmental philosophy behind The Green Gang, a youth-led initiative by Curly Gurly. It
+          Hasire Usiru is the environmental philosophy behind the Green Gang, a youth-led initiative by Curly Gurly. It
           brings students, teachers, parents and school support staff together to protect the environment through small,
           consistent actions.
         </p>
@@ -125,7 +125,7 @@ export default function About() {
           <h2 className="h2">Where Curly Gurly fits in</h2>
           <p className="mt-5">
             Curly Gurly is one name with two sides. The first is haircare, created for curly-haired girls. The second is
-            green: Hasire Usiru, The Green Gang, the circular economy, food-waste recovery, growing your own food and
+            green: Hasire Usiru, the Green Gang, the circular economy, food-waste recovery, growing your own food and
             environmental education.
           </p>
           <p className="mt-4">This website is only about the green side. Nothing is sold here.</p>

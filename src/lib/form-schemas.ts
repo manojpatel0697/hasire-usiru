@@ -32,7 +32,7 @@ const paragraph = (label: string, max = 1000) =>
       z
         .string()
         .min(10, `${label}: please write at least a few words.`)
-        .max(max, `${label}: please keep this under ${max} characters.`),
+        .max(max, `${label}: please use ${max} characters or fewer.`),
     );
 
 const email = z

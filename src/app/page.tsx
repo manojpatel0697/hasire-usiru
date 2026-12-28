@@ -44,7 +44,7 @@ export default function Home() {
           Green is our life.
         </h1>
         <p className="lead mt-6 max-w-lg text-ink">
-          The philosophy behind The Green Gang: one school, one city, one country, led by young people.
+          The philosophy behind the Green Gang: one school, one city, one country, led by young people.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link href="/join" className="btn btn-primary">
@@ -157,8 +157,8 @@ export default function Home() {
 
       <Cta
         title="One Nation. One Community. One Green Revolution."
-        text="One school today, Bengaluru by 2030, across India by 2035. Care for a tree, grow food or save one resource at a time. Small actions add up when many people take them."
-        second={{ href: "/pilot", label: "See the first pilot" }}
+        text="One school first, Bengaluru by 2030, all of India by 2035. Care for a tree, grow food or save one resource at a time. Small actions add up when many people take them."
+        second={{ href: "/pilot", label: "See the proposed pilot" }}
       />
     </>
   );

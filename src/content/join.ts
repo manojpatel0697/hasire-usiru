@@ -34,5 +34,5 @@ export const next = [
   "Your answers are emailed to the team.",
   "An acknowledgement goes to the adult contact email.",
   "If the applicant is under 18, their parent or guardian replies to confirm.",
-  "We write back about how to take part.",
+  "We write back to explain how to take part.",
 ];

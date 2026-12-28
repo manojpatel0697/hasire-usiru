@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/page-meta";
 export const metadata = pageMeta(
   "/vision-2047",
   "Vision 2047: three trees for every Indian",
-  "Start small, measure, replicate. How The Green Gang plans to go from 50 to 100 trees in Bengaluru schools to three nurtured trees for every citizen by 2047.",
+  "Start small, measure, replicate. How the Green Gang plans to grow from a first 50–100 trees in Bengaluru schools to three trees for every citizen by 2047.",
 );
 
 export default function Vision() {
@@ -22,9 +22,9 @@ export default function Vision() {
         <p className="mt-6 font-display text-2xl text-ink sm:text-3xl">Three trees for every Indian.</p>
         <p className="mt-6 font-display text-7xl leading-none text-leaf sm:text-8xl">50–100</p>
         <p className="mt-5 text-ink">
-          As a first step, Curly Gurly proposes planting 50–100 established nursery trees in Bengaluru school campuses,
-          supported by a portion of AB&apos;s income as Vanaprastha Youth Ambassador. We are in talks with a school for
-          the first pilot and will announce it soon.
+          As a first step, Curly Gurly proposes planting 50–100 established nursery trees on school campuses in
+          Bengaluru, supported by a portion of AB&apos;s income as Vanaprastha Youth Ambassador. We are in talks with a
+          school for the first pilot and will announce it soon.
         </p>
         <p className="mt-5 font-display text-xl text-ink">Plant with purpose. Nurture every tree.</p>
       </Hero>

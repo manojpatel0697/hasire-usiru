@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/page-meta";
 export const metadata = pageMeta(
   "/join",
   "Become a Green Warrior: join the Green Gang",
-  "Register for The Green Gang. Free for students, teachers, parents and school staff. Under 18s register with a parent or guardian.",
+  "Register for the Green Gang. Free for students, teachers, parents and school staff. Under-18s register with a parent or guardian.",
 );
 
 export default function Join() {

@@ -28,7 +28,7 @@ export function acknowledgementMail(d: Registration, team: string): Mail {
     replyTo: team,
     subject: "We have received a Green Gang registration",
     text: [
-      "Thank you. A registration for The Green Gang was sent from hasireusiru.life with this email address as the adult contact.",
+      "Thank you. A registration for the Green Gang was sent from the Hasire Usiru website with this email address as the adult contact.",
       d.age < 18
         ? 'The person registering is under 18. If you are their parent or guardian, please reply "I agree" to confirm your consent. We will not contact them or add them to any activity until you do.'
         : "We will write back to you at this address.",

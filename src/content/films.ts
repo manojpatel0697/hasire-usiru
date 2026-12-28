@@ -16,7 +16,7 @@ export const films = [
   {
     file: "growboxes",
     title: "GrowBoxes along the wall",
-    seconds: 27,
+    seconds: 28,
     text: "Solar-powered GrowBoxes, made from portable shipping containers, line the compound wall and playground edges. Students grow vegetables with their teachers, and the playground stays free.",
   },
   {

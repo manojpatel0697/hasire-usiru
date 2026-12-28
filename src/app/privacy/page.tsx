@@ -11,7 +11,7 @@ export default function Privacy() {
   return (
     <LegalPage title="Privacy policy" updated="28 December 2026">
       <p className="lead">
-        We collect only what you type into a form, we use it only to reply to you and involve you in The Green Gang, and
+        We collect only what you type into a form, we use it only to reply to you and involve you in the Green Gang, and
         we delete it when you ask.
       </p>
       <h2>Who is responsible</h2>

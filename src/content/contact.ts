@@ -29,7 +29,7 @@ export const faqs = [
   },
   {
     q: "Does a school have to install a biogas plant?",
-    a: "No. The first request is only for permission to run a 12 to 15 school-day waste audit. Collected leftovers go to an authorised operator. Any equipment on campus would be decided later, from the measured results.",
+    a: "No. The first request is only for permission to run a waste audit over 12 to 15 school days. Collected leftovers go to an authorised operator. Any equipment on campus would be decided later, from the measured results.",
   },
   {
     q: "Will it take time away from lessons?",

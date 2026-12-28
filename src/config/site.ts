@@ -4,5 +4,5 @@ export const site = {
   kannada: "ಹಸಿರೇ ಉಸಿರು",
   email: "ab@vanaprastha.life",
   description:
-    "Hasire Usiru is the philosophy behind The Green Gang, a youth-led movement by Curly Gurly to turn schools into places that grow food, save water and recover waste.",
+    "Hasire Usiru is the philosophy behind the Green Gang, a youth-led movement by Curly Gurly to turn schools into places that grow food, save water and recover waste.",
 };

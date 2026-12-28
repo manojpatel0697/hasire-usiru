@@ -47,7 +47,7 @@ export const audit = [
   },
   {
     title: "Days 12 to 15",
-    text: "Compare the first days with the awareness days. Report the actual results, then let the school decide what happens next.",
+    text: "Compare the first few days with the later ones, after children have been encouraged to waste less. Report the actual results, then let the school decide what happens next.",
   },
 ];
 
@@ -59,7 +59,7 @@ export const streams = [
   { title: "Stays out", text: "Plastic, wrappers, cutlery, liquids and anything else that contaminates the waste." },
   {
     title: "Handled separately",
-    text: "Dry leaves go to composting. Dry recyclables, sanitary, hazardous and electronic waste go through their own authorised routes.",
+    text: "Dry leaves go to composting. Dry recyclables and sanitary, hazardous and electronic waste go through their own authorised routes.",
   },
 ];
 
@@ -98,9 +98,9 @@ export const roles = [
     "Sort their leftovers, plant, water, harvest and chart totals",
     "Gas, machinery, chemicals, electrical panels and waste handling",
   ],
-  ["Teachers", "Supervise, link the work to lessons, check the data", "Specialist repairs"],
+  ["Teachers", "Supervise, link the work to lessons and check the data", "Specialist repairs"],
   ["Support staff", "Weigh, record and collect the waste once a day", "Work they have not been trained for"],
-  ["Parents", "Give consent, send thoughtful lunches, volunteer skills", "Restricted service areas"],
+  ["Parents", "Give consent, send thoughtful lunches and volunteer their skills", "Restricted service areas"],
   ["Specialists", "Survey, install and maintain larger systems", "Unsupervised contact with students"],
 ];
 
