@@ -30,7 +30,6 @@ export default defineConfig({
       MAIL_DRY_RUN: "1",
       MAIL_FROM: "",
       GA_ID: "",
-      WHATSAPP_NUMBER: "",
     },
   },
 });

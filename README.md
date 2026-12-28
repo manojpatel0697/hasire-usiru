@@ -26,7 +26,7 @@ Open http://localhost:3000. In PowerShell, set the variable first with `$env:MAI
 | `src/content/`             | The words and lists for each page, one file per page                                                   |
 | `src/components/ui/`       | Building blocks used across pages: section, hero, call to action                                       |
 | `src/components/sections/` | Larger pieces that show content: the loop, the films, the team picture                                 |
-| `src/components/layout/`   | Header, footer, cookie choice, WhatsApp button                                                         |
+| `src/components/layout/`   | Header, footer, cookie choice                                                                          |
 | `src/components/forms/`    | The form: `form.tsx` is how it looks, `use-form.ts` is what it does                                    |
 | `src/server/`              | Runs only on the server: settings, email, spam limits, security policy                                 |
 | `src/lib/`                 | Small helpers for both sides: form rules, page titles, search-engine data                              |

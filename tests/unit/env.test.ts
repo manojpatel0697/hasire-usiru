@@ -14,8 +14,7 @@ test("HTTPS is only forced for an https SITE_URL", () => {
 });
 
 test("empty settings count as not set", () => {
-  const env = readEnv({ GA_ID: "", WHATSAPP_NUMBER: "", MAIL_FROM: "", MAIL_TO: "", MAIL_DRY_RUN: "" });
-  assert.deepEqual([env.gaId, env.whatsappNumber, env.mail.from, env.mail.to], Array(4).fill(undefined));
+  const env = readEnv({ GA_ID: "", MAIL_FROM: "", MAIL_TO: "", MAIL_DRY_RUN: "" });
+  assert.deepEqual([env.gaId, env.mail.from, env.mail.to], Array(3).fill(undefined));
   assert.equal(env.mail.dryRun, false);
-  assert.equal(readEnv({ WHATSAPP_NUMBER: "+91 98765" }).whatsappNumber, "9198765");
 });

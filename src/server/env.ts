@@ -9,7 +9,6 @@ export function readEnv(vars: Vars = process.env) {
     forceHttps: Boolean(vars.SITE_URL?.startsWith("https://")),
     version: vars.APP_VERSION ?? "dev",
     gaId: vars.GA_ID || undefined,
-    whatsappNumber: vars.WHATSAPP_NUMBER?.replace(/\D/g, "") || undefined,
     mail: {
       region: vars.AWS_REGION || "ap-south-1",
       from: vars.MAIL_FROM || undefined,

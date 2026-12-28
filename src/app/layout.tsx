@@ -5,7 +5,6 @@ import { headers } from "next/headers";
 import { Consent } from "@/components/layout/consent";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { WhatsAppLink } from "@/components/layout/whatsapp-link";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/config/site";
 import { organisation } from "@/lib/structured-data";
@@ -32,7 +31,7 @@ export const viewport: Viewport = { themeColor: "#0f3d26" };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Reading the nonce makes every page render per request, which the strict CSP needs.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const { gaId, whatsappNumber, siteUrl } = readEnv();
+  const { gaId, siteUrl } = readEnv();
 
   return (
     <html lang="en-IN" className={`${playfair.variable} ${poppins.variable} ${kannada.variable}`}>
@@ -48,7 +47,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer analytics={Boolean(gaId)} />
-        {whatsappNumber && <WhatsAppLink number={whatsappNumber} />}
         {gaId && <Consent gaId={gaId} />}
         <JsonLd data={organisation(siteUrl)} nonce={nonce} />
       </body>
