@@ -24,7 +24,7 @@ const people = [
 export default function Home() {
   return (
     <>
-      <Hero image={hero} below={
+      <Hero image={hero} people below={
         <div className="mt-12 rounded-card border border-hair bg-paper p-6 sm:p-9 lg:mt-20">
           <h2 className="sr-only">Our road map</h2>
           <Track items={milestones.map((m) => ({ title: m.when, text: m.what }))} />

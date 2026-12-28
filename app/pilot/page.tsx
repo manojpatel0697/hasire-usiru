@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import foodWaste from "@/assets/food-waste.webp";
+import weighing from "@/assets/weighing.webp";
 import growbox from "@/assets/growbox.webp";
 import { Cta } from "@/components/ui";
 import { steps } from "@/lib/content";
@@ -132,7 +132,7 @@ export default function Pilot() {
 
       <section className="bg-sky">
         <div className="wrap section grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-          <Image src={foodWaste} alt="Concept picture of food scraps being weighed and logged" placeholder="blur" sizes="(min-width: 1024px) 42vw, 100vw" className="rounded-card" />
+          <Image src={weighing} alt="Concept picture of a caretaker in gloves holding a bucket of food scraps beside a teacher with a clipboard, both in Green Gang T-shirts" placeholder="blur" sizes="(min-width: 1024px) 42vw, 100vw" className="rounded-card" />
           <div>
             <h2 className="h2">Safety comes before ambition</h2>
             <ul className="mt-6 list-disc space-y-3 pl-5 marker:text-ocean">{safety.map((s) => <li key={s}>{s}</li>)}</ul>

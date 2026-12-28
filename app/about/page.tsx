@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import campus from "@/assets/campus.webp";
+import planting from "@/assets/planting.webp";
 import { Cta, Hero } from "@/components/ui";
 import { objectives } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
@@ -48,7 +50,10 @@ export default function About() {
       </section>
 
       <section className="wrap section grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <h2 className="h2">Our objectives</h2>
+        <div>
+          <h2 className="h2">Our objectives</h2>
+          <Image src={planting} alt="Concept picture of a farmer, a teacher and three children in Green Gang T-shirts planting seedlings" placeholder="blur" sizes="(min-width: 1024px) 36vw, 100vw" className="mt-8 rounded-card" />
+        </div>
         <ul className="divide-y divide-hair border-y border-hair">
           {objectives.map((o) => <li key={o} className="py-4 text-lg text-ink">{o}</li>)}
         </ul>
