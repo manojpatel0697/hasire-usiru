@@ -1,8 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import campus from "@/assets/campus.webp";
 import vision from "@/assets/vision.webp";
-import { Cta, Hero, Track } from "@/components/ui";
-import { steps } from "@/lib/content";
+import { Cta, Hero } from "@/components/ui";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta("/vision-2047", "Vision 2047: three trees for every Indian",
@@ -10,9 +10,9 @@ export const metadata = pageMeta("/vision-2047", "Vision 2047: three trees for e
 
 const road = [
   { when: "Now", title: "One school", text: "Agree the first pilot, take baselines and get the simple habits working." },
-  { when: "2030", title: "Across Bengaluru", text: "Schools across the city adopt the parts that suit them, using a shared guide and shared measurements." },
-  { when: "2035", title: "Across Karnataka and India", text: "The model travels from the city to the state and then the country, adapted to each climate and language." },
-  { when: "2047", title: "Three trees per citizen", text: "In the hundredth year of independence, every Indian has planted and nurtured three trees." },
+  { when: "2030", title: "Across Bengaluru", text: "Take the movement across the city, and work towards green, net-zero and zero-discharge schools." },
+  { when: "2035", title: "Across India", text: "Establish Green Gang communities across the country, with a school toolkit that can be adapted to each climate and language." },
+  { when: "2047", title: "Three trees per citizen", text: "Inspire every Indian to plant and nurture three trees for a greener India, in the hundredth year of independence." },
 ];
 
 const care = [
@@ -29,13 +29,17 @@ export default function Vision() {
         <h1 className="h1">Start small. Measure. Replicate.</h1>
         <p className="mt-6 font-display text-2xl text-ink sm:text-3xl">Three trees for every Indian.</p>
         <p className="mt-6 font-display text-7xl leading-none text-leaf sm:text-8xl">50–100</p>
-        <p className="mt-5 text-ink">As a first step, Curly Gurly proposes planting 50–100 established nursery trees in Bengaluru school campuses, funded from AB&apos;s income as Vanaprastha Youth Ambassador. The first pilot is proposed at VNS, subject to school approval.</p>
+        <p className="mt-5 text-ink">As a first step, Curly Gurly proposes planting 50–100 established nursery trees in Bengaluru school campuses, supported by a portion of AB&apos;s income as Vanaprastha Youth Ambassador. The first pilot is proposed at VNS, subject to school approval.</p>
         <p className="mt-5 font-display text-xl text-ink">Plant with purpose. Nurture every tree.</p>
       </Hero>
 
-      <section className="wrap section">
-        <h2 className="h2">Four steps, in the same order every time</h2>
-        <div className="mt-12"><Track items={steps} numbered /></div>
+      <section className="wrap section grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <h2 className="h2">From one school to an entire city, from one city to a nation.</h2>
+        <div className="space-y-5">
+          <p className="lead">Hasire Usiru seeks to inspire a revolution built on participation, responsibility and measurable action.</p>
+          <p>Every school follows the same seven steps: measure, reduce and segregate, recover, regenerate, grow, replicate, then plant and nurture. What changes is the campus.</p>
+          <p><Link href="/pilot#method" className="link">Read the seven steps</Link></p>
+        </div>
       </section>
 
       <section className="on-dark bg-forest text-on-forest">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import hero from "@/assets/hero.webp";
+import team from "@/assets/team.webp";
 import { Loop } from "@/components/loop";
 import { Cta, Hero, Track } from "@/components/ui";
 import { features, milestones } from "@/lib/content";
@@ -12,10 +13,12 @@ export const metadata = pageMeta("/", "Hasire Usiru | Green is our breath. Green
 const picks = ["growboxes", "hydroponics", "water"].map((id) => features.find((f) => f.id === id)!);
 
 const people = [
-  { who: "Students", what: "Lead the group, weigh the waste, grow the food and share the results." },
+  { who: "Students", what: "Lead the group, sort their leftovers, grow the food and share the results." },
   { who: "Teachers", what: "Turn the garden and the data into lessons, and keep the work safe." },
   { who: "Parents", what: "Carry the habits home, from lunchboxes to balcony pots." },
   { who: "Support staff", what: "Bring the know-how that keeps kitchens, gardens and machines running." },
+  { who: "Local farmers", what: "Teach growing, harvesting and crop care from their own experience." },
+  { who: "Communities", what: "Take the habit from my school to my street, my neighbourhood and my city." },
 ];
 
 export default function Home() {
@@ -59,7 +62,7 @@ export default function Home() {
 
       <section className="wrap section">
         <div className="max-w-3xl">
-          <h2 className="h2">Imagine a school where every wall grows something</h2>
+          <h2 className="h2">If schools cannot come to the farm, let us take the farm to the school</h2>
           <p className="lead mt-5">Compound walls, sunny corridors and rooftops are often left empty. The Green School plan puts them to work without taking away a metre of playground.</p>
         </div>
         <ul className="mt-12 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:grid-rows-2">
@@ -77,7 +80,13 @@ export default function Home() {
 
       <section className="bg-sky">
         <div className="wrap section">
-          <h2 className="h2 max-w-3xl">Everyone in a school has a part to play</h2>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Image src={team} alt="Concept picture of students, teachers, a gardener and a school helper in green T-shirts with The Green Gang logo, each holding a seedling" placeholder="blur" sizes="(min-width: 1024px) 46vw, 100vw" className="rounded-card lg:order-2" />
+            <div>
+              <h2 className="h2">Everyone in a school has a part to play</h2>
+              <p className="lead mt-5">One team, one purpose. The Green Gang brings people together irrespective of their backgrounds.</p>
+            </div>
+          </div>
           <dl className="mt-12 grid gap-x-16 gap-y-8 md:grid-cols-2">
             {people.map((p) => (
               <div key={p.who} className="border-t-2 border-ocean pt-5">
@@ -90,7 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Cta title="One school today. Bengaluru by 2030. Across India by 2035." text="Care for a tree, grow food or save one resource at a time. Small actions add up when many people take them." second={{ href: "/pilot", label: "See the first pilot" }} />
+      <Cta title="One Nation. One Community. One Green Revolution." text="One school today, Bengaluru by 2030, across India by 2035. Care for a tree, grow food or save one resource at a time. Small actions add up when many people take them." second={{ href: "/pilot", label: "See the first pilot" }} />
     </>
   );
 }

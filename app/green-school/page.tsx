@@ -57,7 +57,7 @@ export default function GreenSchool() {
         <div className="max-w-3xl">
           <h2 className="h2">Not every school needs all nine</h2>
           <p className="mt-5">A small school with one courtyard can begin with two bins, a leaf-compost bay and a few pots. A larger one might have the roof for solar and the kitchen for biogas. Start with what the site allows, get it working, then add the next part.</p>
-          <p className="mt-4"><Link href="/vision-2047" className="link">See the four steps every school follows</Link></p>
+          <p className="mt-4"><Link href="/vision-2047" className="link">See where the plan goes after the first school</Link></p>
         </div>
       </section>
 

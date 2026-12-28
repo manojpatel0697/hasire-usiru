@@ -55,6 +55,17 @@ export default function Impact() {
         </div>
       </section>
 
+      <section className="on-dark bg-forest text-on-forest">
+        <div className="wrap section grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <h2 className="h2 text-paper">Carbon literacy comes before carbon credits</h2>
+          <div className="space-y-5">
+            <p className="lead">Children should learn how emissions are measured, and why checking matters.</p>
+            <p>Resource savings come first: less food wasted, less cooking fuel bought, less rubbish sent away. Verified carbon credits may be possible one day, perhaps with several schools together. A qualified specialist would have to confirm that, and neither credits nor income are guaranteed.</p>
+            <p>We will never encourage a school to create more waste in order to earn credits.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="wrap section">
         <div className="max-w-3xl">
           <h2 className="h2">Try it at home this week</h2>

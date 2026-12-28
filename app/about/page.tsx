@@ -1,38 +1,56 @@
 import Link from "next/link";
-import about from "@/assets/about.webp";
+import campus from "@/assets/campus.webp";
 import { Cta, Hero } from "@/components/ui";
+import { objectives } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta("/about", "About: the roots of Hasire Usiru",
   "Hasire Usiru means green is breath. Read the philosophy, vision, mission and objectives behind The Green Gang, a youth-led initiative by Curly Gurly.");
 
-const pillars = [
-  { title: "Vision", text: "A greener, more resource-conscious India, led by young people and supported by the whole community." },
-  { title: "Mission", text: "Transform schools into practical learning places for circular living, growing food, saving water and making clean energy." },
-  { title: "Objectives", text: "Reduce waste, recover resources, plant and nurture trees, record results and build a model others can copy." },
-];
-
 const beliefs = [
-  { title: "Prevent first, recover second", text: "The best waste is the waste that never happens. Composting and biogas are for what is left after we have cut down." },
-  { title: "Learn by doing", text: "A child who has grown a tomato looks at a lunchbox differently. Lessons stay with us when our hands are involved." },
+  { title: "Give more than you take", text: "The best waste is the waste that never happens. Composting and biogas are for what is left after we have cut down." },
+  { title: "Learn beyond textbooks", text: "A child who has grown a tomato looks at a lunchbox differently. Lessons stay with us when our hands are involved." },
   { title: "Measure honestly", text: "We write down what happened, including what failed. We do not announce a target before we have a baseline." },
-  { title: "Everyone counts", text: "A gardener's advice matters as much as a topper's project. Support staff are partners in this work, not helpers in the background." },
+  { title: "Everyone counts", text: "A gardener's advice matters as much as a topper's project. Children, teachers, support staff, parents and farmers are equally valued." },
 ];
 
 export default function About() {
   return (
     <>
-      <Hero image={about}>
+      <Hero image={campus}>
         <h1 className="h1">The roots of Hasire Usiru</h1>
         <p className="mt-6 text-xl font-semibold text-ink">Change begins when people come together.</p>
-        <p className="mt-4 text-ink">Hasire Usiru is the environmental philosophy behind The Green Gang, a youth-led initiative by Curly Gurly. It brings students, teachers, parents and school support staff together to protect the environment through small, consistent actions.</p>
-        <blockquote className="mt-8 border-l-4 border-leaf pl-5 font-display text-2xl leading-snug text-ink">“Only when people come together can we bring about change.”</blockquote>
+        <p className="mt-4 max-w-xl text-ink">Hasire Usiru is the environmental philosophy behind The Green Gang, a youth-led initiative by Curly Gurly. It brings students, teachers, parents and school support staff together to protect the environment through small, consistent actions.</p>
+        <blockquote className="mt-8 max-w-xl border-l-4 border-leaf pl-5 font-display text-2xl leading-snug text-ink">“Only when people come together can we bring about change.”</blockquote>
       </Hero>
 
-      <section className="wrap section">
-        <h2 className="sr-only">Vision, mission and objectives</h2>
-        <ul className="grid gap-6 lg:grid-cols-3">
-          {pillars.map((p) => <li key={p.title} className="card"><h3 className="h3 text-leaf">{p.title}</h3><p className="mt-3">{p.text}</p></li>)}
+      <section className="wrap section grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <h2 className="h2">Environmental responsibility must become a way of life, rather than merely a subject taught in classrooms.</h2>
+        <div className="space-y-5">
+          <p className="lead">India needs another Green Revolution. This time, it must begin with the individual, take root in our schools and communities, and grow into a collective national movement.</p>
+          <p>Only when people come together can we bring about change. When that change becomes a collective movement, we call it a revolution.</p>
+          <p>Hasire Usiru is part of Curly Gurly&apos;s Learning Beyond Classrooms series. It was born from the vision of a proud Niketanite.</p>
+        </div>
+      </section>
+
+      <section className="on-dark bg-forest text-on-forest">
+        <div className="wrap section grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="h2 text-paper">Our vision</h2>
+            <p className="lead mt-5">To nurture a generation of environmentally responsible citizens who understand the value of food, natural resources and collective action, and lead India&apos;s transition towards a greener, more sustainable future.</p>
+          </div>
+          <div>
+            <h2 className="h2 text-paper">Our mission</h2>
+            <p className="lead mt-5">To transform schools into living laboratories of sustainability, where children learn through participation, experimentation and measurable results.</p>
+            <p className="mt-4">We intend to make growing food, reducing waste, recovering resources and caring for nature part of everyday life.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <h2 className="h2">Our objectives</h2>
+        <ul className="divide-y divide-hair border-y border-hair">
+          {objectives.map((o) => <li key={o} className="py-4 text-lg text-ink">{o}</li>)}
         </ul>
       </section>
 
@@ -45,8 +63,7 @@ export default function About() {
           <div className="space-y-5">
             <h2 className="h2">Two Kannada words that say it all</h2>
             <p><em>Hasiru</em> is green. <em>Usiru</em> is breath. Put together, they say something every child in Karnataka can understand: without the green around us, we do not breathe.</p>
-            <p>The belief behind the name is that looking after the environment must become a way of life, rather than merely a subject taught in classrooms. It begins with one person, takes root in schools and communities, and can grow into a national movement.</p>
-            <p>The Green Gang is how that belief turns into action. It is the youth-led group that does the planting, sorting, weighing and growing.</p>
+            <p>The Green Gang is how that belief turns into action. It is the youth-led group that does the planting, sorting and growing.</p>
           </div>
         </div>
       </section>

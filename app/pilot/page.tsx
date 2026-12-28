@@ -3,31 +3,44 @@ import Link from "next/link";
 import foodWaste from "@/assets/food-waste.webp";
 import growbox from "@/assets/growbox.webp";
 import { Cta } from "@/components/ui";
+import { steps } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta("/pilot", "The proposed pilot at Vidyaniketan School",
   "The first Green School pilot is proposed at Vidyaniketan School, Hebbal, Bengaluru. See what is planned, who does what, how it stays safe and what needs approval.");
 
-const phases = [
-  { title: "Before anything begins", items: ["School authority reviews and approves the proposal", "Mrs. Hansa Vithani agrees to mentor", "Parents are told about the plan and asked for consent"] },
-  { title: "Listen and measure", items: ["Students, teachers and staff form the first team", "Weigh lunch waste and read water and power meters", "Walk the campus to list sunny walls, corridors and corners"] },
-  { title: "Start with the simple things", items: ["Two-bin sorting at lunch", "Leaf composting in a managed bay", "First vegetable beds and trees"] },
-  { title: "Add systems if studies allow", items: ["GrowBoxes along suitable walls", "Hydroponic troughs on sunny balconies", "Digester, solar and rainwater storage"] },
-  { title: "Share what we learnt", items: ["Publish results, costs and mistakes", "Write a practical guide", "Invite other Bengaluru schools to visit"] },
+const audit = [
+  { title: "Before day one", text: "The school gives consent and names a teacher and an adult coordinator. Covered bins, a scale, signs and protective gear are ready." },
+  { title: "Every lunch break", text: "Children finish lunch, empty unavoidable leftovers into a marked bin and carry on with their day. There is no extra class or duty." },
+  { title: "After lunch", text: "An adult caretaker weighs the waste without the bin, notes any contamination and arranges same-day collection by an authorised operator." },
+  { title: "Days 12 to 15", text: "Compare the first days with the awareness days. Report the actual results, then let the school decide what happens next." },
+];
+
+const streams = [
+  { title: "Goes in the bin", text: "Unavoidable food scraps from lunch, in covered bins near the places where children already clear their tiffins." },
+  { title: "Stays out", text: "Plastic, wrappers, cutlery, liquids and anything else that contaminates the waste." },
+  { title: "Handled separately", text: "Dry leaves go to composting. Dry recyclables, sanitary, hazardous and electronic waste go through their own authorised routes." },
+];
+
+const invite = [
+  { title: "What we ask of a school", items: ["Permission to discuss the pilot", "Safe collection points and one responsible adult lead", "Approval of the measuring plan and where the waste goes", "A review of the data before any next phase"] },
+  { title: "What we bring", items: ["A founding vision and a practical learning framework", "Planning for the pilot and help to mobilise the team", "The intention to bring in experienced farmers, sponsors and qualified technology partners"] },
+  { title: "What we measure", items: ["Food waste per student-day, and how well it is sorted", "Participation and what children learn", "Waste responsibly treated, fuel and water saved", "Crops harvested and trees that survive"] },
 ];
 
 const roles = [
-  ["Students", "Sort, weigh, plant, water, harvest and record", "Digester, electrical panels, water treatment"],
+  ["Students", "Sort their leftovers, plant, water, harvest and chart totals", "Gas, machinery, chemicals, electrical panels and waste handling"],
   ["Teachers", "Supervise, link the work to lessons, check the data", "Specialist repairs"],
-  ["Support staff", "Run the kitchen side, garden beds and service corner", "Work they have not been trained for"],
+  ["Support staff", "Weigh, record and collect the waste once a day", "Work they have not been trained for"],
   ["Parents", "Give consent, send thoughtful lunches, volunteer skills", "Restricted service areas"],
   ["Specialists", "Survey, install and maintain larger systems", "Unsupervised contact with students"],
 ];
 
 const safety = [
   "The digester and compost curing area sit behind a locked fence, for trained adults only.",
+  "There is no gas equipment in classrooms or play areas.",
   "Corridors, gates and emergency exits stay clear at all times.",
-  "Students wear gloves for soil and sorting work and wash their hands afterwards.",
+  "No child handles gas, machinery, digesters, chemicals or collected waste.",
   "Treated water is used for landscaping, never for drinking.",
   "Only mature compost touches food crops.",
   "No photographs of students are published without written permission from a parent or guardian.",
@@ -56,19 +69,46 @@ export default function Pilot() {
         </div>
       </section>
 
-      <section className="bg-mist">
+      <section id="method" className="bg-mist">
         <div className="wrap section">
-          <h2 className="h2">How the pilot would unfold</h2>
-          <p className="lead mt-4 max-w-2xl">There are no dates yet, because the school decides the pace. Each stage starts only when the one before it is working.</p>
+          <h2 className="h2">Seven steps for a greener school</h2>
+          <p className="lead mt-4 max-w-2xl">Any school can adapt the same method once its leadership approves. The school stays in control throughout.</p>
           <ol className="mt-12 divide-y divide-line/50 border-y border-line/50">
-            {phases.map((p, i) => (
-              <li key={p.title} className="grid gap-4 py-7 lg:grid-cols-[4rem_1fr_1.6fr] lg:gap-8">
+            {steps.map((p, i) => (
+              <li key={p.title} className="grid gap-2 py-6 lg:grid-cols-[4rem_1fr_1.6fr] lg:items-baseline lg:gap-8">
                 <span aria-hidden className="font-display text-4xl text-leaf">{i + 1}</span>
                 <h3 className="h3">{p.title}</h3>
-                <ul className="list-disc space-y-1.5 pl-5 marker:text-leaf">{p.items.map((t) => <li key={t}>{t}</li>)}</ul>
+                <p>{p.text}</p>
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="audit" className="wrap section">
+        <div className="max-w-3xl">
+          <h2 className="h2">The first request: a 12 to 15 school-day waste audit</h2>
+          <p className="lead mt-5">The idea is to turn the ordinary lunch break into a circular-economy experience, without taking time away from lessons. We are asking for permission to measure, not to install a biogas plant.</p>
+        </div>
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {audit.map((a) => <li key={a.title} className="border-t-2 border-leaf pt-4"><h3 className="h3">{a.title}</h3><p className="mt-2">{a.text}</p></li>)}
+        </ol>
+      </section>
+
+      <section className="on-dark bg-forest text-on-forest">
+        <div className="wrap section">
+          <h2 className="h2 text-paper">The tiffin waste station</h2>
+          <p className="lead mt-4 max-w-2xl">Waste is not waste until we mix it. The best leftovers are the ones that never happen, so we start by encouraging children not to waste food they can eat.</p>
+          <dl className="mt-12 grid gap-10 md:grid-cols-3">
+            {streams.map((w) => <div key={w.title}><dt className="h3 font-display text-lime">{w.title}</dt><dd className="mt-2">{w.text}</dd></div>)}
+          </dl>
+          <div className="mt-14 border-t border-on-forest/30 pt-10 lg:grid lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+            <h3 className="h3 text-paper">From waste to energy, one stage at a time</h3>
+            <div className="mt-4 space-y-4 lg:mt-0">
+              <p>We start with a manageable group of classes. Sorted leftovers go to an authorised biogas operator, and we record the quantity and what is actually recovered.</p>
+              <p>If the school has enough steady waste, we look into a small, professionally installed biogas plant in a zone for adults only. The gas could replace some cooking fuel or support a demonstration of energy generation.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -98,6 +138,14 @@ export default function Pilot() {
             <ul className="mt-6 list-disc space-y-3 pl-5 marker:text-ocean">{safety.map((s) => <li key={s}>{s}</li>)}</ul>
             <p className="mt-6">Have a question about the pilot? <Link href="/contact" className="link">Ask us directly</Link>.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <h2 className="h2">Let us begin together</h2>
+        <p className="lead mt-4 max-w-3xl">Dear school leadership, the first step is modest: a supervised waste audit and a student team with a teacher coordinator. Together we can look at the results, then decide what a practical plan looks like for your campus. No fee is proposed for the first school.</p>
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
+          {invite.map((v) => <div key={v.title} className="border-t-2 border-forest pt-5"><h3 className="h3">{v.title}</h3><ul className="mt-4 list-disc space-y-2 pl-5 marker:text-leaf">{v.items.map((t) => <li key={t}>{t}</li>)}</ul></div>)}
         </div>
       </section>
 

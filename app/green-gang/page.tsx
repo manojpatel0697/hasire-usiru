@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import join from "@/assets/join.webp";
+import team from "@/assets/team.webp";
 import tgg from "@/assets/tgg.webp";
 import { Films } from "@/components/films";
 import { Cta } from "@/components/ui";
@@ -10,11 +10,20 @@ export const metadata = pageMeta("/green-gang", "The Green Gang: a youth-led mov
   "The Green Gang brings students, teachers, parents and support staff together. See the teams you can join and small habits you can start today.");
 
 const teams = [
-  { title: "Waste team", text: "Runs the bins at lunch, weighs what is thrown away and spots easy ways to waste less." },
+  { title: "Waste team", text: "Helps classmates use the right bin, charts the daily totals with a teacher and spots easy ways to waste less." },
   { title: "Garden team", text: "Looks after beds, GrowBoxes and troughs, from sowing to harvest." },
   { title: "Water team", text: "Finds leaks, reads tank levels and plans when the garden needs water." },
   { title: "Tree guardians", text: "Each takes charge of a tagged tree and reports on it every term." },
   { title: "Storytellers", text: "Keep the log, make posters and explain the results at assembly and at home." },
+];
+
+const toolkit = [
+  "A simple plan for that school",
+  "A safety checklist",
+  "Waste and water logs",
+  "A crop diary and teaching activities",
+  "A register of trees and whether they survive",
+  "A clear template for reporting results",
 ];
 
 const habits = [
@@ -28,16 +37,16 @@ export default function GreenGang() {
   return (
     <>
       <section className="on-dark bg-forest text-on-forest">
-        <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:py-20">
+        <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <h1 className="h1 text-paper">The Green Gang</h1>
-            <p className="lead mt-6 max-w-xl">Hasire Usiru is the idea. The Green Gang is the people. It is the youth-led movement that brings students, teachers, parents, school support staff and communities together to act on it.</p>
+            <p className="lead mt-6 max-w-xl">Hasire Usiru is the idea. The Green Gang is the people. It is the youth-led movement that brings students, teachers, parents, school support staff and communities together in meaningful environmental action, irrespective of their backgrounds.</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <Link href="/join" className="btn btn-lime">Become a Green Warrior</Link>
-              <span className="grid h-28 w-24 place-items-center rounded-2xl bg-paper p-3"><Image src={tgg} alt="The Green Gang logo: a T above two Gs" sizes="96px" className="h-full w-auto" /></span>
+              <Image src={tgg} alt="The Green Gang logo: a golden tree growing around the letters T, G and G" sizes="144px" className="w-36 rounded-2xl" />
             </div>
           </div>
-          <Image src={join} alt="Concept picture of hands of different ages pressing soil around a sapling" placeholder="blur" sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-4/3 rounded-card object-cover lg:aspect-4/5" />
+          <Image src={team} alt="Concept picture of students, teachers, a gardener and a school helper in green T-shirts with The Green Gang logo, each holding a seedling" placeholder="blur" sizes="(min-width: 1024px) 46vw, 100vw" className="rounded-card" />
         </div>
       </section>
 
@@ -47,6 +56,20 @@ export default function GreenGang() {
         <dl className="mt-10 divide-y divide-hair border-y border-hair">
           {teams.map((t) => <div key={t.title} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr]"><dt className="h3 font-display text-ink">{t.title}</dt><dd>{t.text}</dd></div>)}
         </dl>
+      </section>
+
+      <section className="bg-sky">
+        <div className="wrap section grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <div>
+            <h2 className="h2">My School. My Street. My Neighbourhood. My City. My Nation. My Planet.</h2>
+            <p className="lead mt-5">Environmental education should travel outwards from the school gate. Every school can have its own Green Gang.</p>
+          </div>
+          <div>
+            <h3 className="h3">What every new chapter starts with</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-ocean">{toolkit.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="mt-5">We will write this toolkit from what the first pilot teaches us. Taking part is always voluntary.</p>
+          </div>
+        </div>
       </section>
 
       <section className="bg-mist">

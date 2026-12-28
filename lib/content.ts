@@ -35,9 +35,9 @@ export const features: Feature[] = [
     alt: "A steel bucket of kitchen scraps on a weighing scale while someone writes in a notebook",
     intro:
       "Everything starts at lunch. Take only what you will eat, then put what is left in the right bin. Weighing the bins each day shows the school how much it wastes, and whether that is going down.",
-    students: "Sort tiffin scraps, read the scale and keep the daily log for their class.",
-    adults: "Kitchen and support staff move the bins and keep the area clean and safe.",
-    measure: "Kilograms of food waste per day",
+    students: "Finish their lunch, empty unavoidable leftovers into the right bin, and chart the class totals with a teacher.",
+    adults: "A caretaker weighs, records and collects the waste once a day, and keeps the area clean.",
+    measure: "Grams of food waste per student each school day",
   },
   {
     id: "biogas",
@@ -45,7 +45,7 @@ export const features: Feature[] = [
     image: biogas,
     alt: "A dark green biogas dome behind a low fence with banana plants around it",
     intro:
-      "Food scraps that cannot be avoided go into a closed digester. As they break down they release biogas, which can fuel a stove in the school kitchen. If there is enough gas, a suitable generator could help light common areas.",
+      "At first, sorted leftovers go to an authorised biogas operator. If a school has enough steady waste, a small professionally installed digester can follow, in a zone for adults only. As they break down they release biogas, which can fuel a stove in the school kitchen. If there is enough gas, a suitable generator could help light common areas.",
     students: "Learn how it works from outside the fence and chart how much gas is used.",
     adults: "Trained staff run the unit in a locked service corner. Students do not handle it.",
     measure: "Hours of cooking or units of energy supplied",
@@ -122,7 +122,7 @@ export const features: Feature[] = [
     image: zero,
     alt: "An aerial view of a small campus with solar roofs, vegetable beds and a planted pond",
     intro:
-      "Put the eight steps together and very little leaves the campus as waste. That is the aim: a zero-discharge school moving towards net zero by 2030, as far as studies and checks show is possible.",
+      "Put the other eight parts together and very little leaves the campus as waste. That is the aim: a zero-discharge school moving towards net zero by 2030, as far as studies and checks show is possible.",
     students: "Publish the school's own results every term, including what did not work.",
     adults: "The school reviews the figures and seeks outside checks before making any claim.",
     measure: "Residual waste and carbon footprint",
@@ -131,38 +131,36 @@ export const features: Feature[] = [
 
 export const loop = [
   { title: "Eat thoughtfully", text: "Take only what you need." },
-  { title: "Separate and weigh", text: "Food scraps in one bin, dry leaves in another." },
+  { title: "Separate and weigh", text: "Food scraps in one bin, dry leaves in another. An adult weighs them." },
   { title: "Make biogas", text: "Scraps become fuel in a staff-run digester." },
   { title: "Make compost", text: "Leaves break down into food for the soil." },
   { title: "Feed the garden", text: "Mature compost goes to the beds." },
   { title: "Grow and share", text: "The harvest returns to the plate." },
 ];
 
+/** The founding method, in the client's own order. */
 export const steps = [
-  {
-    title: "Organise",
-    text: "Set up a student-led group with school approval, teacher guidance and support staff.",
-    detail: "Agree who leads, who supervises, when the group meets and which areas are for adults only.",
-  },
-  {
-    title: "Measure",
-    text: "Set baselines for food waste, water, energy and campus greenery.",
-    detail: "Record several ordinary weeks before changing anything, so later results mean something.",
-  },
-  {
-    title: "Demonstrate",
-    text: "Put safe, workable steps in place, assign duties and track results.",
-    detail: "Start with sorting, composting and a few beds. Add larger systems only after a site study.",
-  },
-  {
-    title: "Replicate",
-    text: "Share a practical guide. Bengaluru by 2030, India by 2035.",
-    detail: "Write down costs, mistakes and results in plain language so another school can copy it.",
-  },
+  { title: "Measure", text: "Conduct a baseline study of school food waste, consumption patterns and how waste is disposed of today." },
+  { title: "Reduce and segregate", text: "Encourage students to take only what they need. Collect unavoidable food waste, garden residues and dry waste separately." },
+  { title: "Recover", text: "Explore professionally operated biogas systems to support school kitchens, cookery clubs and common-area lighting where feasible." },
+  { title: "Regenerate", text: "Convert safely treated organic residues into mature, tested compost for school gardens." },
+  { title: "Grow", text: "Engage children in hands-on, supervised cultivation, harvesting and learning about their food." },
+  { title: "Replicate", text: "Document the results, develop an implementation guide and help other schools establish their own Green Gangs." },
+  { title: "Plant and nurture", text: "Plant fruit-bearing trees throughout the campus, creating a living food forest that children can nurture, observe and harvest for years to come." },
+];
+
+export const objectives = [
+  "Reduce food waste and promote responsible consumption.",
+  "Introduce source segregation and practical waste measurement.",
+  "Convert suitable organic waste into biogas and safely recover nutrients for school gardens.",
+  "Encourage children to grow their own food and understand the circular economy.",
+  "Create opportunities for local farmers to share their knowledge and expertise.",
+  "Explore the economic value of verified environmental action, including resource savings and carbon credits where eligible.",
+  "Build a nationwide network of young environmental leaders.",
 ];
 
 export const measures = [
-  { title: "Food waste reduced and diverted", how: "Weigh the lunch bins", unit: "kg per day", who: "Class teams and kitchen staff", often: "Every school day" },
+  { title: "Food waste reduced and diverted", how: "Weigh the lunch bins", unit: "grams per student-day, total kg", who: "Adult caretaker", often: "Every school day" },
   { title: "Energy generated and used", how: "Read the solar and gas meters", unit: "kWh and cooking hours", who: "Students with maintenance staff", often: "Weekly" },
   { title: "Water saved and safely reused", how: "Read tank levels and flow meters", unit: "litres", who: "Water team", often: "Weekly" },
   { title: "Food grown and harvested", how: "Weigh each harvest", unit: "kg by crop", who: "Garden team", often: "At each harvest" },
@@ -177,7 +175,7 @@ export const films = [
     file: "circular-economy",
     title: "From lunchbox to soil",
     seconds: 32,
-    text: "Students weigh leftovers. A staff-run digester turns them into gas for cooking. Treated, mature compost feeds the garden, and the harvest goes back to the plate.",
+    text: "Leftovers are weighed. A staff-run digester turns them into gas for cooking. Treated, mature compost feeds the garden, and the harvest goes back to the plate.",
   },
   {
     file: "growboxes",
@@ -215,6 +213,14 @@ export const faqs = [
   {
     q: "Can our school take part?",
     a: "Yes, we would like to hear from you. Send an enquiry and tell us about your campus. The practical guide will come out of the first pilot, and early schools can help shape it.",
+  },
+  {
+    q: "Does a school have to install a biogas plant?",
+    a: "No. The first request is only for permission to run a 12 to 15 school-day waste audit. Collected leftovers go to an authorised operator. Any equipment on campus would be decided later, from the measured results.",
+  },
+  {
+    q: "Will it take time away from lessons?",
+    a: "No. Children finish lunch, empty unavoidable leftovers into a marked bin and carry on with their day. An adult does the weighing and recording.",
   },
   {
     q: "Is it safe for children?",
