@@ -12,7 +12,7 @@ jobs:
     env: { IMAGE_REPO: "${{ vars.AWS_IMAGE_REPO }}", INSTANCE: "${{ vars.AWS_INSTANCE_ID }}" }
     steps:
       - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE }}", aws-region: "${{ vars.AWS_REGION }}" }
       - name: Build and push image
         run: |
