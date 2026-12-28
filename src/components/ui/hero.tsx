@@ -4,7 +4,7 @@ type Props = {
   image: StaticImageData;
   children: React.ReactNode;
   below?: React.ReactNode;
-  /** The picture shows people: keep them clear of the fade and of the text. */
+  /** The picture shows people: it sits beside the text on wide screens, never behind it. Its left edge is transparent. */
   people?: boolean;
 };
 
@@ -15,9 +15,9 @@ const layouts = {
     fade: "via-paper/80 via-50% to-75% lg:block",
   },
   people: {
-    frame: "xl:absolute xl:inset-0 xl:-z-10 xl:h-auto xl:max-h-none",
+    frame: "xl:absolute xl:top-0 xl:right-0 xl:-z-10 xl:aspect-video xl:h-auto xl:max-h-none xl:w-[min(64%,62rem)]",
     picture: "object-[100%_15%]",
-    fade: "via-paper/75 via-42% to-56% xl:block",
+    fade: "",
   },
 };
 

@@ -25,9 +25,6 @@ export default function About() {
           brings students, teachers, parents and school support staff together to protect the environment through small,
           consistent actions.
         </p>
-        <blockquote className="mt-8 max-w-xl border-l-4 border-leaf pl-5 font-display text-2xl leading-snug text-ink">
-          “Only when people come together can we bring about change.”
-        </blockquote>
       </Hero>
 
       <Section className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">

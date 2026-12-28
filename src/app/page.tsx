@@ -61,6 +61,7 @@ export default function Home() {
         <div className="space-y-5">
           <p className="lead">
             It is about how we grow, consume, conserve and recover. One child, one school, one community at a time.
+            First our city, then our state, then our nation.
           </p>
           <p>
             Caring for the environment should be a way of life, not only a chapter in a textbook. A school is the right

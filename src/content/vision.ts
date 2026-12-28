@@ -19,7 +19,7 @@ export const road = [
   {
     when: "2047",
     title: "Three trees per citizen",
-    text: "Inspire every Indian to plant and nurture three trees for a greener India, in the hundredth year of independence.",
+    text: "Inspire every Indian to plant and nurture three trees for a greener India, in the year India marks 100 years of independence.",
   },
 ];
 

@@ -39,7 +39,7 @@ export const features: Feature[] = [
     image: biogas,
     alt: "A dark green biogas dome behind a low fence with banana plants around it",
     intro:
-      "At first, sorted leftovers go to an authorised biogas operator. If a school has enough steady waste, a small professionally installed digester can follow, in a zone for adults only. As they break down they release biogas, which can fuel a stove in the school kitchen. If there is enough gas, a suitable generator could help light common areas.",
+      "At first, sorted leftovers go to an authorised biogas operator. If a school has enough steady waste, a small professionally installed digester can follow, in a zone for adults only. Food scraps release biogas as they break down, and that gas can fuel a stove in the school kitchen. If there is enough gas, a suitable generator could help light common areas.",
     students: "Learn how it works from outside the fence and chart how much gas is used.",
     adults: "Trained staff run the unit in a locked service corner. Students do not handle it.",
     measure: "Hours of cooking or units of energy supplied",
