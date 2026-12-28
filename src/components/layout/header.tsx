@@ -35,13 +35,13 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-hair bg-paper" style={{ viewTransitionName: "site-header" }}>
-      <div className="wrap flex h-18 items-center justify-between gap-6 lg:h-22">
+      <div className="wrap flex h-18 items-center justify-between gap-6 lg:h-20">
         <Link href="/" className="flex items-center gap-3" aria-label="Hasire Usiru, home">
-          <Image src={logo} alt="" sizes="64px" className="size-12 lg:size-16" loading="eager" />
+          <Image src={logo} alt="" sizes="56px" className="size-12 lg:size-14" loading="eager" />
           <span className="font-display text-lg tracking-[0.12em] text-ink uppercase lg:text-xl">Hasire Usiru</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 text-base lg:flex">
           {primaryNav.map((l) => (
             <Link
               key={l.href}
