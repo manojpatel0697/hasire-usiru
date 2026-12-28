@@ -66,11 +66,21 @@ test("unknown pages show the custom 404", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nothing is growing here");
 });
 
+test("the old Start at home address still leads somewhere useful", async ({ page }) => {
+  await page.goto("/start-at-home");
+  await expect(page).toHaveURL(/\/green-gang$/);
+  await expect(page.getByRole("heading", { name: "Small actions you can start today" })).toBeVisible();
+});
+
 test("menu, keyboard and logo work", async ({ page, isMobile }) => {
   await page.goto("/about");
   if (isMobile) {
     const button = page.getByRole("button", { name: "Menu" });
-    await button.click();
+    // A tap before the script has loaded is lost, so try until the menu is open.
+    await expect(async () => {
+      await button.click({ timeout: 1000 });
+      await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible({ timeout: 1000 });
+    }).toPass();
     await page.keyboard.press("Escape");
     await expect(button).toBeFocused();
     await button.click();

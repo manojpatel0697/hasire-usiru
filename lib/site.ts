@@ -1,7 +1,11 @@
+// SITE_URL wins. Without it, Vercel supplies the live address, so previews and the sitemap still work.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const url = process.env.SITE_URL || (vercel ? `https://${vercel}` : "https://hasireusiru.life");
+
 export const site = {
   name: "Hasire Usiru",
   kannada: "ಹಸಿರೇ ಉಸಿರು",
-  url: (process.env.SITE_URL || "https://hasireusiru.life").replace(/\/$/, ""),
+  url: url.replace(/\/$/, ""),
   email: "ab@vanaprastha.life",
   description:
     "Hasire Usiru is the philosophy behind The Green Gang, a youth-led movement by Curly Gurly to turn schools into places that grow food, save water and recover waste.",
