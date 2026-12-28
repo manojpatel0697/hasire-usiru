@@ -9,8 +9,8 @@ import { pageMeta } from "@/lib/page-meta";
 
 export const metadata = pageMeta(
   "/pilot",
-  "The proposed pilot at Vidyaniketan School",
-  "The first Green School pilot is proposed at Vidyaniketan School, Hebbal, Bengaluru. See what is planned, who does what, how it stays safe and what needs approval.",
+  "The proposed pilot: school to be announced soon",
+  "We are in talks with a school in Bengaluru for the first Green School pilot and will announce it soon. See what is planned, who does what, how it stays safe and what needs approval.",
 );
 
 export default function Pilot() {
@@ -20,20 +20,19 @@ export default function Pilot() {
         <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
           <div>
             <h1 className="h1">Where we begin</h1>
-            <p className="mt-5 font-display text-2xl text-ink">Vidyaniketan School, Hebbal, Bengaluru</p>
+            <p className="mt-5 font-display text-2xl text-ink">Our first school will be announced soon</p>
             <p className="mt-6 border-l-4 border-terra pl-5 text-ink">
-              <strong className="font-semibold text-terra">Proposed, subject to approval.</strong> Nothing on this page
-              has been agreed or built yet. It describes what we would like to do with the school.
+              <strong className="font-semibold text-terra">Proposed pilot.</strong> We are in talks with a school in
+              Bengaluru and will announce it soon. Nothing on this page has been agreed or built yet.
             </p>
             <p className="mt-6">
-              The first pilot is proposed under the mentorship of Mrs. Hansa Vithani, subject to the school&apos;s
-              approval and her agreement. AB, Youth Ambassador of Vanaprastha Eco Village, proposes to bring students,
-              teachers, families and support staff together.
+              The pilot starts only with the school&apos;s approval. AB, Youth Ambassador of Vanaprastha Eco Village,
+              proposes to bring students, teachers, families and support staff together.
             </p>
           </div>
           <Image
             src={growbox}
-            alt="Concept picture of growing cabinets with solar roofs along a school compound wall"
+            alt="Concept picture of a Hasire Usiru GrowBox: a long green shipping container with vegetables growing inside and solar panels on top, beside a school compound wall"
             placeholder="blur"
             sizes="(min-width: 1024px) 46vw, 100vw"
             className="rounded-card"
@@ -46,8 +45,8 @@ export default function Pilot() {
         <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-16">
           <p>
             The plan uses places a school already has. Compound walls and playground boundaries hold solar-powered
-            GrowBoxes. Sunny corridors and balconies hold hydroponic troughs, set so they never block movement. Unused
-            corners become vertical gardens.
+            GrowBoxes: portable 40 by 10 foot shipping containers with vegetables growing inside. Sunny corridors and
+            balconies hold hydroponic troughs, set so they never block movement. Unused corners become vertical gardens.
           </p>
           <p>
             Fruit-bearing trees go in open spaces and timber trees along the perimeter. School food waste becomes biogas

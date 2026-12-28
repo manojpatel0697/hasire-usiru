@@ -59,11 +59,12 @@ export const features: Feature[] = [
     id: "growboxes",
     title: "Solar GrowBoxes",
     image: growbox,
-    alt: "A row of glass-fronted growing cabinets with solar panels on top along a school wall",
+    alt: "A long dark green shipping container with the Hasire Usiru logo and name on its side, in a school courtyard, with racks of leafy greens behind one long window, a ramp to its door and solar panels along the roof",
     intro:
-      "Compound walls and playground edges are often empty. GrowBoxes are planting cabinets with a small solar roof that fit along them, so the school grows vegetables without giving up any space to play.",
+      "Compound walls and playground edges are often empty. A GrowBox is a portable shipping container, 40 feet long and 10 feet wide, turned into an indoor farm. Racks of vegetables grow behind a long window, a ramp leads to the door, and solar panels on the roof supply power. It stands along the wall, so the playground stays free, and it can be moved if the school needs the space.",
     students: "Sow, tend and harvest leafy greens, and compare how each box performs.",
-    adults: "Staff check the electrics and keep paths, gates and emergency routes clear.",
+    adults:
+      "Staff check the electrics, the ventilation and the doors, and keep paths, gates and emergency routes clear.",
     measure: "Kilograms harvested per box",
   },
   {

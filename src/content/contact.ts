@@ -12,8 +12,8 @@ export const fields: Field[] = [
 
 export const faqs = [
   {
-    q: "Has the project started at Vidyaniketan School?",
-    a: "Not yet. The pilot is a proposal. It needs the school's approval, and Mrs. Hansa Vithani's agreement to mentor it, before any work begins.",
+    q: "Has the pilot started, and at which school?",
+    a: "Not yet. It is a proposed pilot. We are in talks with a school in Bengaluru and will announce it soon. No work begins without the school's approval.",
   },
   {
     q: "Who can join the Green Gang?",
@@ -41,7 +41,7 @@ export const faqs = [
   },
   {
     q: "Are the pictures on this website real?",
-    a: "They are AI-generated pictures that show the idea. They are not photographs of Vidyaniketan School or of real students. We will add real photographs, with permission, once work begins.",
+    a: "They are AI-generated pictures that show the idea. They are not photographs of a real school or of real students. We will add real photographs, with permission, once work begins.",
   },
   {
     q: "What happens after I register?",

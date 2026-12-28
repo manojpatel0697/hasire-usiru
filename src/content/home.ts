@@ -1,7 +1,7 @@
 /** Words for the home page (src/app/page.tsx). */
 
 export const milestones = [
-  { when: "One school", what: "Proposed VNS pilot" },
+  { when: "One school", what: "Proposed pilot, to be announced soon" },
   { when: "2030", what: "Green schools across Bengaluru" },
   { when: "2035", what: "A nationwide movement" },
   { when: "2047", what: "Three trees per citizen" },

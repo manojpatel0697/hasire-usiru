@@ -2,6 +2,12 @@
 
 export const films = [
   {
+    file: "container-farm",
+    title: "Inside a GrowBox",
+    seconds: 32,
+    text: "A shipping container becomes a working farm: solar panels on the roof, racks of leafy greens inside, and room for tomatoes, capsicums and strawberries. This film shows the idea at offices and cafés; a school GrowBox works the same way.",
+  },
+  {
     file: "circular-economy",
     title: "From lunchbox to soil",
     seconds: 32,
@@ -9,9 +15,9 @@ export const films = [
   },
   {
     file: "growboxes",
-    title: "GrowBoxes on the wall",
+    title: "GrowBoxes along the wall",
     seconds: 27,
-    text: "Solar-powered GrowBoxes line the compound wall and playground edges. Students grow vegetables with their teachers, and the playground stays free.",
+    text: "Solar-powered GrowBoxes, made from portable shipping containers, line the compound wall and playground edges. Students grow vegetables with their teachers, and the playground stays free.",
   },
   {
     file: "water",

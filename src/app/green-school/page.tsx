@@ -89,7 +89,7 @@ export default function GreenSchool() {
       <Section tone="mist">
         <h2 className="h2">See the idea in motion</h2>
         <p className="lead mt-4 mb-12 max-w-2xl">
-          Four short concept films. They show what a Green School could look like, not a finished project.
+          Five short concept films. They show what a Green School could look like, not a finished project.
         </p>
         <Films />
       </Section>

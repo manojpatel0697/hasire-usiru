@@ -23,8 +23,8 @@ export default function Vision() {
         <p className="mt-6 font-display text-7xl leading-none text-leaf sm:text-8xl">50–100</p>
         <p className="mt-5 text-ink">
           As a first step, Curly Gurly proposes planting 50–100 established nursery trees in Bengaluru school campuses,
-          supported by a portion of AB&apos;s income as Vanaprastha Youth Ambassador. The first pilot is proposed at
-          VNS, subject to school approval.
+          supported by a portion of AB&apos;s income as Vanaprastha Youth Ambassador. We are in talks with a school for
+          the first pilot and will announce it soon.
         </p>
         <p className="mt-5 font-display text-xl text-ink">Plant with purpose. Nurture every tree.</p>
       </Hero>

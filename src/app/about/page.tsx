@@ -40,10 +40,7 @@ export default function About() {
             Only when people come together can we bring about change. When that change becomes a collective movement, we
             call it a revolution.
           </p>
-          <p>
-            Hasire Usiru is part of Curly Gurly&apos;s Learning Beyond Classrooms series. It was born from the vision of
-            a proud Niketanite.
-          </p>
+          <p>Hasire Usiru is part of Curly Gurly&apos;s Learning Beyond Classrooms series.</p>
         </div>
       </Section>
 
@@ -140,7 +137,7 @@ export default function About() {
             families and support staff together for the first pilot.
           </p>
           <p className="mt-4">
-            The pilot is proposed under the mentorship of Mrs. Hansa Vithani, subject to her agreement and the
+            We are in talks with a school for the first pilot and will announce it soon. It goes ahead only with the
             school&apos;s approval.
           </p>
           <p className="mt-4">

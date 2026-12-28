@@ -18,9 +18,9 @@ export default function Terms() {
       </p>
       <h2>Proposals, not promises</h2>
       <p>
-        The pilot at Vidyaniketan School, the mentorship and the targets for 2030, 2035 and 2047 are proposals and aims.
-        They depend on approvals, funding, site studies and safety checks. Mentioning a school or a person here does not
-        mean they have endorsed the project.
+        The first pilot and the targets for 2030, 2035 and 2047 are proposals and aims. They depend on approvals,
+        funding, site studies and safety checks. Mentioning a school or a person here does not mean they have endorsed
+        the project.
       </p>
       <h2>Pictures and films</h2>
       <p>
