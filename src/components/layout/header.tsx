@@ -12,6 +12,9 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  // On the home page the header lies on the photo and has no background until the visitor scrolls.
+  const seeThrough = path === "/" && !scrolled && !open;
 
   // Close the menu whenever the page changes, including through Back and Forward.
   const [lastPath, setLastPath] = useState(path);
@@ -19,6 +22,13 @@ export function Header() {
     setLastPath(path);
     close();
   }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(scrollY > 24);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -34,11 +44,14 @@ export function Header() {
   const current = (href: string) => (path === href ? ("page" as const) : undefined);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hair bg-paper" style={{ viewTransitionName: "site-header" }}>
+    <header
+      className={`sticky top-0 z-40 border-b text-ink transition-colors duration-200 ${seeThrough ? "border-transparent" : "border-hair bg-paper"}`}
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="wrap flex h-18 items-center justify-between gap-6 lg:h-20">
         <Link href="/" className="flex items-center gap-3" aria-label="Hasire Usiru, home">
           <Image src={logo} alt="" sizes="56px" className="size-12 lg:size-14" loading="eager" />
-          <span className="font-display text-lg tracking-[0.12em] text-ink uppercase lg:text-xl">Hasire Usiru</span>
+          <span className="font-display text-lg tracking-[0.12em] uppercase lg:text-xl">Hasire Usiru</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 text-base lg:flex">
@@ -47,7 +60,7 @@ export function Header() {
               key={l.href}
               href={l.href}
               aria-current={current(l.href)}
-              className="border-b-3 border-transparent py-2 font-semibold text-ink hover:border-hair aria-[current=page]:border-leaf"
+              className="border-b-3 border-transparent py-2 font-semibold hover:border-line aria-[current=page]:border-leaf"
             >
               {l.label}
             </Link>

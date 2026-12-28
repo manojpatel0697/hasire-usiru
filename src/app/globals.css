@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Screens wide enough for the home page's wide photo; upright tablets get the tall one. */
+@custom-variant wide (@media (width >= 64rem) and (aspect-ratio >= 5/4));
+
 /*
  * Palette taken from the logo: leaf greens, the globe's ocean blue, and the
  * terracotta of the Kannada mark. Contrast ratios are noted against the
@@ -9,6 +12,7 @@
   --color-*: initial;
   --color-paper: #ffffff;
   --color-mist: #f1f6ee;
+  --color-spring: #eef8dc; /* the light over the home page photo; forest on it is 11 */
   --color-sky: #e6f0f8;
   --color-ink: #12281c; /* 15.6 on paper */
   --color-body: #3b4d42; /* 9.0 on paper, 8.2 on mist */

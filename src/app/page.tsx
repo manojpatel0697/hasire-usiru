@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import hero from "@/assets/hero.webp";
+import { HomeHero } from "@/components/sections/home-hero";
 import { Loop } from "@/components/sections/loop";
 import { TeamPicture } from "@/components/sections/team-picture";
 import { Cta } from "@/components/ui/cta";
-import { Hero } from "@/components/ui/hero";
 import { Section } from "@/components/ui/section";
 import { Track } from "@/components/ui/track";
 import { features } from "@/content/green-school";
@@ -23,31 +22,22 @@ const picks = ["growboxes", "hydroponics", "water"].map((id) => features.find((f
 export default function Home() {
   return (
     <>
-      <Hero
-        image={hero}
-        people
-        below={
-          <div className="mt-12 rounded-card border border-hair bg-paper p-6 sm:p-9 lg:mt-20">
-            <h2 className="sr-only">Our road map</h2>
-            <Track items={milestones.map((m) => ({ title: m.when, text: m.what }))} />
-          </div>
-        }
-      >
-        <p className="font-semibold text-ink">An initiative by Curly Gurly</p>
-        <p className="mt-1 text-lg font-semibold text-ink sm:text-xl">
+      <HomeHero>
+        <p className="font-semibold text-forest">An initiative by Curly Gurly</p>
+        <p className="mt-1 text-lg font-semibold text-ink">
           <span lang="kn" className="font-kannada">
             ಹಸಿರೇ ಉಸಿರು
           </span>{" "}
           | The Earth that breathes
         </p>
-        <h1 className="h1 mt-5 max-sm:text-[9.2vw]">
+        <h1 className="h1 mt-4 max-sm:text-[9.2vw] wide:text-[2.75rem] wide:xl:text-[3.5rem]">
           Green is our breath. <br />
           Green is our life.
         </h1>
-        <p className="lead mt-6 max-w-lg text-ink">
+        <p className="mt-5 max-w-md text-lg text-ink wide:max-w-xs wide:xl:max-w-md">
           The philosophy behind the Green Gang: one school, one city, one country, led by young people.
         </p>
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/join" className="btn btn-primary">
             Join the Green Gang
           </Link>
@@ -55,7 +45,16 @@ export default function Home() {
             Explore the Green School
           </Link>
         </div>
-      </Hero>
+      </HomeHero>
+
+      <section className="bg-mist">
+        <div className="wrap py-10 lg:py-14">
+          <div className="rounded-card border border-hair bg-paper p-6 sm:p-9">
+            <h2 className="sr-only">Our road map</h2>
+            <Track items={milestones.map((m) => ({ title: m.when, text: m.what }))} />
+          </div>
+        </div>
+      </section>
 
       <Section className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <Image
