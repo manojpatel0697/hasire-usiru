@@ -1,4 +1,4 @@
-/** Vercel (and Caddy, on a server) replaces this header, so visitors cannot forge the last entry. */
+/** Caddy (and Vercel, for previews) replaces this header, so visitors cannot forge the last entry. */
 export function clientIp(headers: Headers): string {
   return headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
 }

@@ -1,6 +1,6 @@
 # Hasire Usiru website
 
-Next.js site for Hasire Usiru and The Green Gang. It is hosted on Vercel and sends form emails through Amazon SES. There is no database, no login and no admin area.
+Next.js site for Hasire Usiru and The Green Gang. It runs on the same Amazon Lightsail server as vanaprastha.life and sends form emails through Amazon SES. There is no database, no login and no admin area.
 
 ## Run it on your computer
 
@@ -47,32 +47,44 @@ Dependencies point one way: `app` uses `components`, `content` and `server`; `co
 
 Run `npm run check` before you push.
 
-## First launch on Vercel
+## Put it on the Lightsail server
 
-1. **Check the GitHub repository.** The code holds no passwords or keys, so it is safe either way, but make it private if the code should not be public. Never commit a `.env` file.
-2. **Import it in Vercel**: Add New > Project > pick the repository. `vercel.json` already selects Next.js and the Mumbai region.
-3. **Verify the domain in SES** (Mumbai, `ap-south-1`): SES > Identities > Create identity > Domain. Add the DKIM records it gives you to your DNS. Add a DMARC record too: `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:<your address>`.
-4. **Leave the SES sandbox**: SES > Account dashboard > Request production access. Until AWS approves this, SES only delivers to addresses you have verified, so acknowledgements to visitors will not arrive.
-5. **Make a sending key**: in IAM, create a user with no console access, attach the policy in `deploy/ses-policy.json`, and create an access key. It can send mail from one address and do nothing else.
-6. **Add the settings** listed in `.env.example` under Project > Settings > Environment Variables. Mark the secret key as Sensitive. Add the real keys to Production only, and set `MAIL_DRY_RUN=1` for Preview so test links never send email.
-7. **Connect Redis**: Storage > Upstash for Redis > connect to this project. Check that it adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or the `UPSTASH_REDIS_REST_` names). Without it the form still works, but the spam limit is weak because every copy of the app counts separately.
-8. **Add the domain**: Settings > Domains > `hasireusiru.life`. Add `www` as well and set it to redirect. HTTPS is automatic.
-9. **Redeploy**, then send one real registration and one enquiry, and see that both arrive.
+The server already runs vanaprastha.life. The two websites share Caddy, which handles HTTPS, and are otherwise separate: each has its own user, folder, settings and port (3000 for Vanaprastha, 3001 for this one).
 
-Every push to `main` goes live and every other branch gets a private preview link. To make Vercel wait for the GitHub tests, turn on Deployment Checks in the project settings.
+Do these steps once, with access to the AWS account, the server and the DNS of `hasireusiru.life`.
+
+1. **Take a snapshot of the server** in Lightsail, so you can go back if anything goes wrong.
+2. **Email.** In SES (Mumbai, `ap-south-1`), create an identity for the domain `hasireusiru.life` and add the DKIM records it shows to the DNS. Add a TXT record named `_dmarc` with the value `v=DMARC1; p=none;`. If the account can already email anyone for vanaprastha.life, it needs no new approval. If not, use Request production access.
+3. **Sending key.** In IAM, create a user without console access, for example `hasire-usiru-email`. Give it `deploy/ses-policy.json` as an inline policy, which only allows sending from `hello@hasireusiru.life`, and create an access key. Keep the key out of emails, chats and this repository.
+4. **Domain.** Point two A records at the static IP address of the server: `hasireusiru.life` and `www.hasireusiru.life`. Remove the parking records.
+5. **Server.** Open the Lightsail browser terminal and run:
+
+```
+sudo git clone https://github.com/manojpatel0697/hasire-usiru.git /srv/hasire-usiru/repo
+sudo bash /srv/hasire-usiru/repo/deploy/setup.sh
+sudo nano /etc/hasire-usiru.env
+sudo hasire-usiru update
+```
+
+6. **Check.** Open https://hasireusiru.life and https://vanaprastha.life. Send one real registration and one enquiry, and see that both arrive, with the acknowledgement.
+
+The clone command works while the repository is public. A private one needs a read-only deploy key, as in the Vanaprastha README.
+
+`setup.sh` makes Caddy start from `/etc/caddy/all.caddyfile`, which reads the Vanaprastha file and then every file in `/etc/caddy/sites`. This matters because `sudo vanaprastha update` rewrites its own Caddy file each time and would erase anything added there.
 
 ## Look after it
 
-- **Undo a bad release**: Vercel > Deployments > the last good one > Instant Rollback.
-- **Logs**: Vercel > Logs. Each form post writes one JSON line with no personal details. Filter for `"level":"error"` to find failed sends.
-- **Speed**: Vercel > Observability shows response times, including p95.
+| Command on the server        | What it does                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| `sudo hasire-usiru update`   | Puts the latest `main` branch live. If the new version does not start, the earlier one returns. |
+| `sudo hasire-usiru rollback` | Goes back to the version before this one.                                                       |
+| `sudo hasire-usiru logs`     | Shows the last seven days. Each form post writes one line with no personal details.             |
+
+- **Pushing to GitHub does not change the server.** Run the update command when you want the change live.
 - **Uptime alerts**: point any uptime service at `https://hasireusiru.life/api/health`.
-- **Keys**: replace the SES access key once a year, or at once if it may have leaked.
+- **Keys**: replace the SES access key once a year, or at once if it may have leaked. After changing a setting, run `sudo systemctl restart hasire-usiru`.
 - **Backups**: the code is in Git. The site stores no registrations; they live in the team's mailbox, so back that up.
-
-## Moving to EC2 later
-
-`Dockerfile`, `deploy/` and the manual "Deploy to EC2" workflow run the same site on one EC2 instance, with an IAM role in place of keys. Create the stack from `deploy/aws.yml`, copy its outputs into GitHub Actions variables, point the DNS at its IP address and run the workflow. Update the hosting line in the privacy policy when you do. The template has been checked with a linter but has not been run in an AWS account.
+- **Take it off this server**: `sudo systemctl disable --now hasire-usiru`, delete `/etc/caddy/sites/hasire-usiru.caddy`, then `sudo systemctl reload caddy`. Vanaprastha is not affected.
 
 ## Things to know
 

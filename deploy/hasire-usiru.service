@@ -1,0 +1,37 @@
+[Unit]
+Description=Hasire Usiru website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=hasire-usiru
+Group=hasire-usiru
+WorkingDirectory=/srv/hasire-usiru/current
+EnvironmentFile=/etc/hasire-usiru.env
+EnvironmentFile=/srv/hasire-usiru/current/release.env
+# Port 3000 belongs to vanaprastha.life on the same server.
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=127.0.0.1 PORT=3001
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=2
+# Leaves room for the other website.
+MemoryMax=700M
+
+# The website can write only to its own folder, which holds resized pictures.
+CacheDirectory=hasire-usiru
+CacheDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# "hasire-usiru update" fills in the address and writes this to /etc/caddy/sites/hasire-usiru.caddy.
+# Caddy fetches and renews the HTTPS certificate by itself, and sends http to https.
+__SITE__ {
+	encode zstd gzip
+	request_body {
+		max_size 100KB
+	}
+	header {
+		-Server
+		-Via
+		defer
+	}
+	# Caddy sets X-Forwarded-For to the real address of the visitor. The spam limit counts by it.
+	reverse_proxy 127.0.0.1:3001 {
+		lb_try_duration 15s # waits while the website restarts during an update
+	}
+}

@@ -14,7 +14,7 @@ const config: NextConfig = {
   ...onServer,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
-  images: { formats: ["image/webp"], qualities: [75, 82], minimumCacheTTL: 2678400 },
+  images: { formats: ["image/webp"], qualities: [75, 82], minimumCacheTTL: 2678400, maximumDiskCacheSize: 500_000_000 },
   // This page was on the first published version of the site.
   async redirects() {
     return [{ source: "/start-at-home", destination: "/green-gang", permanent: false }];

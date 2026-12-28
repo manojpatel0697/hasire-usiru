@@ -48,9 +48,9 @@ export default function Privacy() {
       </p>
       <h2>Where it goes</h2>
       <p>
-        This website does not store form answers. It sends them by email to our team using Amazon Web Services (Amazon
-        SES), and the site itself runs on Vercel. Both may process data outside India. The team&apos;s email provider
-        also holds the messages. Nobody else receives them unless the law requires it.
+        This website does not store form answers. It sends them by email to our team. The site and its email service run
+        on Amazon Web Services in Mumbai (Amazon Lightsail and Amazon SES). The team&apos;s email provider also holds
+        the messages. Nobody else receives them unless the law requires it.
       </p>
       <h2>How long we keep it</h2>
       <p>
